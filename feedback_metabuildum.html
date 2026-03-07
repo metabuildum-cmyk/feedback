@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обратная связь — Интенсив по ИИ | Метабилдум</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700&family=Geologica:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --accent: #7c5cfc;
+    --accent2: #c084fc;
+    --text: #f0eeff;
+    --text-muted: #8b87a8;
+    --border: rgba(124, 92, 252, 0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Geologica', sans-serif; font-weight: 300; min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse 60% 40% at 20% 20%, rgba(124,92,252,0.12) 0%, transparent 60%), radial-gradient(ellipse 40% 60% at 80% 80%, rgba(192,132,252,0.08) 0%, transparent 60%); animation: bgShift 20s ease-in-out infinite alternate; pointer-events: none; z-index: 0; }
+  @keyframes bgShift { 0% { transform: translate(0,0) rotate(0deg); } 100% { transform: translate(2%,2%) rotate(3deg); } }
+  .container { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 60px 24px 80px; }
+  .header { text-align: center; margin-bottom: 52px; animation: fadeUp 0.8s ease both; }
+  .logo-line { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 28px; }
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px var(--accent); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.7); } }
+  .logo-text { font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .header h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(22px, 5vw, 36px); font-weight: 700; line-height: 1.2; background: linear-gradient(135deg, #fff 0%, var(--accent2) 60%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 14px; }
+  .header p { font-size: 15px; color: var(--text-muted); line-height: 1.6; max-width: 420px; margin: 0 auto; }
+  .header-divider { width: 60px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); margin: 22px auto 0; border-radius: 2px; }
+  .progress-bar { height: 3px; background: var(--surface2); border-radius: 3px; margin-bottom: 36px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; transition: width 0.4s ease; }
+  form { display: flex; flex-direction: column; gap: 16px; }
+  .field { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px; transition: border-color 0.3s, box-shadow 0.3s; animation: fadeUp 0.5s ease both; }
+  .field:hover { border-color: rgba(124,92,252,0.4); box-shadow: 0 0 28px rgba(124,92,252,0.07); }
+  .field:nth-child(1){animation-delay:0.05s} .field:nth-child(2){animation-delay:0.10s} .field:nth-child(3){animation-delay:0.15s} .field:nth-child(4){animation-delay:0.20s} .field:nth-child(5){animation-delay:0.25s} .field:nth-child(6){animation-delay:0.30s} .field:nth-child(7){animation-delay:0.35s} .field:nth-child(8){animation-delay:0.40s} .field:nth-child(9){animation-delay:0.45s} .field:nth-child(10){animation-delay:0.50s} .field:nth-child(11){animation-delay:0.55s}
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .field-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .field-num { font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 600; color: #fff; background: var(--accent); width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .field-tag { font-family: 'Unbounded', sans-serif; font-size: 10px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .field-optional { font-family: 'Geologica', sans-serif; font-size: 11px; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+  .field-question { font-size: 16px; font-weight: 400; color: var(--text); line-height: 1.5; margin-bottom: 18px; }
+  .rating-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .rating-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); padding: 0 2px; }
+  .rating-buttons { display: flex; gap: 5px; flex-wrap: wrap; }
+  .rating-btn { flex: 1; min-width: 36px; height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface2); color: var(--text-muted); font-family: 'Unbounded', sans-serif; font-size: 13px; cursor: pointer; transition: all 0.18s; display: flex; align-items: center; justify-content: center; }
+  .rating-btn:hover { border-color: var(--accent); color: var(--text); background: rgba(124,92,252,0.1); }
+  .rating-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 18px rgba(124,92,252,0.4); transform: scale(1.06); }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface2); cursor: pointer; transition: all 0.18s; user-select: none; }
+  .option:hover { border-color: rgba(124,92,252,0.5); background: rgba(124,92,252,0.07); }
+  .option.selected { border-color: var(--accent); background: rgba(124,92,252,0.12); }
+  .opt-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.18s; }
+  .option.selected .opt-radio { border-color: var(--accent); background: var(--accent); }
+  .option.selected .opt-radio::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+  .opt-check { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.18s; font-size: 12px; color: transparent; }
+  .option.selected .opt-check { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .option-text { font-size: 15px; color: var(--text); line-height: 1.4; }
+  .other-input { display: none; margin-top: 10px; }
+  .other-input.visible { display: block; }
+  .other-input input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: var(--text); font-family: 'Geologica', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s; }
+  .other-input input:focus { border-color: var(--accent); }
+  .other-input input::placeholder { color: var(--text-muted); }
+  textarea { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px; color: var(--text); font-family: 'Geologica', sans-serif; font-size: 15px; font-weight: 300; line-height: 1.6; resize: vertical; min-height: 100px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+  textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,92,252,0.12); }
+  textarea::placeholder { color: var(--text-muted); }
+  input[type="text"] { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 11px; padding: 13px 16px; color: var(--text); font-family: 'Geologica', sans-serif; font-size: 15px; font-weight: 300; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+  input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,92,252,0.12); }
+  input[type="text"]::placeholder { color: var(--text-muted); }
+  input[type="hidden"] { display: none; }
+  .submit-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 8px; animation: fadeUp 0.5s 0.6s ease both; }
+  .submit-btn { position: relative; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 50px; padding: 18px 60px; font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: #fff; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 8px 32px rgba(124,92,252,0.35); }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(124,92,252,0.5); }
+  .submit-btn:active { transform: translateY(0); }
+  .form-error { font-size: 13px; color: #f87171; display: none; text-align: center; }
+  .success-screen { display: none; text-align: center; padding: 80px 20px; animation: fadeUp 0.6s ease both; }
+  .success-icon { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; font-size: 34px; box-shadow: 0 0 60px rgba(124,92,252,0.4); }
+  .success-screen h2 { font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 12px; background: linear-gradient(135deg, #fff, var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .success-screen p { color: var(--text-muted); font-size: 16px; line-height: 1.7; }
+  .note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 20px; opacity: 0.5; }
+  @media (max-width: 480px) { .rating-btn { min-width: 28px; font-size: 12px; height: 40px; } .field { padding: 20px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo-line"><div class="logo-dot"></div><span class="logo-text">Метабилдум</span><div class="logo-dot"></div></div>
+    <h1>Обратная связь<br>по интенсиву</h1>
+    <p>Ответьте на 11 коротких вопросов — это займёт около 5 минут.</p>
+    <div class="header-divider"></div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <form id="feedbackForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+
+    <div class="field">
+      <div class="field-meta"><div class="field-num">1</div><span class="field-tag">Общая оценка &nbsp;·&nbsp; обязательно</span></div>
+      <div class="field-question">Как вы оцениваете интенсив в целом?</div>
+      <div class="rating-wrap">
+        <div class="rating-labels"><span>1 — очень плохо</span><span>10 — отлично</span></div>
+        <div class="rating-buttons" id="r1">
+          <button type="button" class="rating-btn" onclick="setRating('r1','q1',1)">1</button><button type="button" class="rating-btn" onclick="setRating('r1','q1',2)">2</button><button type="button" class="rating-btn" onclick="setRating('r1','q1',3)">3</button><button type="button" class="rating-btn" onclick="setRating('r1','q1',4)">4</button><button type="button" class="rating-btn" onclick="setRating('r1','q1',5)">5</button><button type="button" class="rating-btn" onclick="setRating('r1','q1',6)">6</button><button type="button" class="rating-btn" onclick="setRating('r1','q1',7)">7</button><button type="button" class="rating-btn" onclick="setRating('r1','q1',8)">8</button><button type="button" class="rating-btn" onclick="setRating('r1','q1',9)">9</button><button type="button" class="rating-btn" onclick="setRating('r1','q1',10)">10</button>
+        </div>
+      </div>
+      <input type="hidden" name="1_общая_оценка" id="q1">
+    </div>
+
+    <div class="field">
+      <div class="field-meta"><div class="field-num">2</div><span class="field-tag">Программа &nbsp;·&nbsp; обязательно</span></div>
+      <div class="field-question">Насколько программа интенсива соответствовала вашим ожиданиям?</div>
+      <div class="options" id="g2">
+        <div class="option" onclick="selectRadio(this,'q2','g2','Полностью соответствовала')"><div class="opt-radio"></div><span class="option-text">Полностью соответствовала</span></div>
+        <div class="option" onclick="selectRadio(this,'q2','g2','Частично соответствовала')"><div class="opt-radio"></div><span class="option-text">Частично соответствовала</span></div>
+        <div class="option" onclick="selectRadio(this,'q2','g2','Не соответствовала')"><div class="opt-radio"></div><span class="option-text">Не соответствовала</span></div>
+      </div>
+      <input type="hidden" name="2_соответствие_ожиданиям" id="q2">
+    </div>
+
+    <div class="field">
+      <div class="field-meta"><div class="field-num">3</div><span class="field-tag">Спикеры &nbsp;·&nbsp; обязательно</span></div>
+      <div class="field-question">Оцените качество подачи материала спикерами</div>
+      <div class="rating-wrap">
+        <div class="rating-labels"><span>1 — очень слабо</span><span>10 — превосходно</span></div>
+        <div class="rating-buttons" id="r3">
+          <button type="button" class="rating-btn" onclick="setRating('r3','q3',1)">1</button><button type="button" class="rating-btn" onclick="setRating('r3','q3',2)">2</button><button type="button" class="rating-btn" onclick="setRating('r3','q3',3)">3</button><button type="button" class="rating-btn" onclick="setRating('r3','q3',4)">4</button><button type="button" class="rating-btn" onclick="setRating('r3','q3',5)">5</button><button type="button" class="rating-btn" onclick="setRating('r3','q3',6)">6</button><button type="button" class="rating-btn" onclick="setRating('r3','q3',7)">7</button><button type="button" class="rating-btn" onclick="setRating('r3','q3',8)">8</button><button type="button" class="rating-btn" onclick="setRating('r3','q3',9)">9</button><button type="button" class="rating-btn" onclick="setRating('r3','q3',10)">10</button>
+        </div>
+      </div>
+      <input type="hidden" name="3_оценка_спикеров" id="q3">
+    </div>
+
+    <div class="field">
+      <div class="field-meta"><div class="field-num">4</div><span class="field-tag">Темы &nbsp;·&nbsp; можно выбрать несколько</span></div>
+      <div class="field-question">Какие темы были для вас наиболее полезными?</div>
+      <div class="options">
+        <div class="option" onclick="toggleCheck(this,'q4','Возможности ИИ для строительной отрасли')"><div class="opt-check">✓</div><span class="option-text">Возможности ИИ для строительной отрасли</span></div>
+        <div class="option" onclick="toggleCheck(this,'q4','Практические инструменты и сервисы')"><div class="opt-check">✓</div><span class="option-text">Практические инструменты и сервисы</span></div>
+        <div class="option" onclick="toggleCheck(this,'q4','Кейсы и примеры применения')"><div class="opt-check">✓</div><span class="option-text">Кейсы и примеры применения</span></div>
+        <div class="option" onclick="toggleCheck(this,'q4','Стратегия внедрения ИИ в компанию')"><div class="opt-check">✓</div><span class="option-text">Стратегия внедрения ИИ в компанию</span></div>
+        <div class="option" id="otherOpt4" onclick="toggleCheck(this,'q4','Другое'); toggleOther('otherDiv4','otherOpt4')"><div class="opt-check">✓</div><span class="option-text">Другое</span></div>
+        <div class="other-input" id="otherDiv4"><input type="text" id="q4_other" placeholder="Напишите свой вариант..." oninput="updateOther('q4','q4_other')"></div>
+      </div>
+      <input type="hidden" name="4_полезные_темы" id="q4">
+    </div>
+
+    <div class="field">
+      <div class="field-meta"><div class="field-num">5</div><span class="field-tag">Впечатления</span></div>
+      <div class="field-question">Что вам понравилось больше всего?</div>
+      <textarea name="5_что_понравилось" placeholder="Расскажите, что было особенно ценным или запомнилось..."></textarea>
+    </div>
+
+    <div class="field">
+      <div class="field-meta"><div class="field-num">6</div><span class="field-tag">Улучшения</span></div>
+      <div class="field-question">Что стоит улучшить или добавить в следующий раз?</div>
+      <textarea name="6_что_улучшить" placeholder="Ваши предложения и замечания..."></textarea>
+    </div>
+
+    <div class="field">
+      <div class="field-meta"><div class="field-num">7</div><span class="field-tag">Организация &nbsp;·&nbsp; обязательно</span></div>
+      <div class="field-question">Оцените организацию мероприятия<br><span style="font-size:13px;color:var(--text-muted)">площадка, логистика, техническое оснащение</span></div>
+      <div class="rating-wrap">
+        <div class="rating-labels"><span>1 — очень плохо</span><span>10 — отлично</span></div>
+        <div class="rating-buttons" id="r7">
+          <button type="button" class="rating-btn" onclick="setRating('r7','q7',1)">1</button><button type="button" class="rating-btn" onclick="setRating('r7','q7',2)">2</button><button type="button" class="rating-btn" onclick="setRating('r7','q7',3)">3</button><button type="button" class="rating-btn" onclick="setRating('r7','q7',4)">4</button><button type="button" class="rating-btn" onclick="setRating('r7','q7',5)">5</button><button type="button" class="rating-btn" onclick="setRating('r7','q7',6)">6</button><button type="button" class="rating-btn" onclick="setRating('r7','q7',7)">7</button><button type="button" class="rating-btn" onclick="setRating('r7','q7',8)">8</button><button type="button" class="rating-btn" onclick="setRating('r7','q7',9)">9</button><button type="button" class="rating-btn" onclick="setRating('r7','q7',10)">10</button>
+        </div>
+      </div>
+      <input type="hidden" name="7_оценка_организации" id="q7">
+    </div>
+
+    <div class="field">
+      <div class="field-meta"><div class="field-num">8</div><span class="field-tag">Готовность &nbsp;·&nbsp; обязательно</span></div>
+      <div class="field-question">Готовы ли вы применять инструменты ИИ в своей работе после интенсива?</div>
+      <div class="options" id="g8">
+        <div class="option" onclick="selectRadio(this,'q8','g8','Да, уже знаю с чего начать')"><div class="opt-radio"></div><span class="option-text">Да, уже знаю с чего начать</span></div>
+        <div class="option" onclick="selectRadio(this,'q8','g8','Да, но нужно разобраться подробнее')"><div class="opt-radio"></div><span class="option-text">Да, но нужно разобраться подробнее</span></div>
+        <div class="option" onclick="selectRadio(this,'q8','g8','Пока не уверен')"><div class="opt-radio"></div><span class="option-text">Пока не уверен</span></div>
+        <div class="option" onclick="selectRadio(this,'q8','g8','Нет')"><div class="opt-radio"></div><span class="option-text">Нет</span></div>
+      </div>
+      <input type="hidden" name="8_готовность_применять_ии" id="q8">
+    </div>
+
+    <div class="field">
+      <div class="field-meta"><div class="field-num">9</div><span class="field-tag">Рекомендация &nbsp;·&nbsp; обязательно</span></div>
+      <div class="field-question">Порекомендовали бы вы подобный интенсив коллегам?</div>
+      <div class="rating-wrap">
+        <div class="rating-labels"><span>1 — точно нет</span><span>10 — точно да</span></div>
+        <div class="rating-buttons" id="r9">
+          <button type="button" class="rating-btn" onclick="setRating('r9','q9',1)">1</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',2)">2</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',3)">3</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',4)">4</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',5)">5</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',6)">6</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',7)">7</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',8)">8</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',9)">9</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',10)">10</button>
+        </div>
+      </div>
+      <input type="hidden" name="9_рекомендация_коллегам" id="q9">
+    </div>
+
+    <div class="field">
+      <div class="field-meta"><div class="field-num">10</div><span class="field-tag">Следующий интенсив</span></div>
+      <div class="field-question">Какие темы вы хотели бы разобрать на следующем мероприятии?</div>
+      <textarea name="10_темы_следующего_интенсива" placeholder="Что было бы интересно и полезно изучить..."></textarea>
+    </div>
+
+    <div class="field">
+      <div class="field-meta"><div class="field-num">11</div><span class="field-tag">Имя &nbsp;<span class="field-optional">— необязательно</span></span></div>
+      <div class="field-question">Как вас зовут?</div>
+      <input type="text" name="11_имя" placeholder="Ваше имя (если хотите)">
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit" class="submit-btn">Отправить ответы →</button>
+      <p class="form-error" id="formError">Пожалуйста, ответьте на все обязательные вопросы (1, 2, 3, 7, 8, 9)</p>
+    </div>
+  </form>
+
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✦</div>
+    <h2>Спасибо!</h2>
+    <p>Ваши ответы получены.<br>Они помогут нам сделать следующий интенсив ещё лучше.</p>
+  </div>
+  <p class="note">Метабилдум · Интенсив по искусственному интеллекту · 2026</p>
+</div>
+<script>
+  const multiVals = {};
+  function setRating(gId, iId, val) {
+    document.querySelectorAll('#'+gId+' .rating-btn').forEach((b,i) => b.classList.toggle('active', i===val-1));
+    document.getElementById(iId).value = val;
+    updateProgress();
+  }
+  function selectRadio(el, iId, gId, val) {
+    document.querySelectorAll('#'+gId+' .option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById(iId).value = val;
+    updateProgress();
+  }
+  function toggleCheck(el, iId, val) {
+    if (!multiVals[iId]) multiVals[iId] = [];
+    el.classList.toggle('selected');
+    const idx = multiVals[iId].indexOf(val);
+    if (idx===-1) multiVals[iId].push(val); else multiVals[iId].splice(idx,1);
+    rebuildMulti(iId);
+    updateProgress();
+  }
+  function toggleOther(divId, optId) {
+    document.getElementById(divId).classList.toggle('visible', document.getElementById(optId).classList.contains('selected'));
+  }
+  function updateOther(iId, othId) {
+    rebuildMulti(iId);
+  }
+  function rebuildMulti(iId) {
+    if (!multiVals[iId]) return;
+    const otherEl = document.getElementById(iId+'_other');
+    const otherVal = otherEl ? otherEl.value.trim() : '';
+    const base = multiVals[iId].filter(v => v !== 'Другое');
+    const finals = [...base];
+    if (multiVals[iId].includes('Другое')) finals.push(otherVal || 'Другое');
+    document.getElementById(iId).value = finals.join('; ');
+  }
+  function updateProgress() {
+    const req = ['q1','q2','q3','q7','q8','q9'];
+    const filled = req.filter(id => document.getElementById(id).value).length;
+    document.getElementById('progressFill').style.width = (filled/req.length*100)+'%';
+  }
+  document.getElementById('feedbackForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const req = ['q1','q2','q3','q7','q8','q9'];
+    if (req.some(id => !document.getElementById(id).value)) {
+      const err = document.getElementById('formError');
+      err.style.display = 'block';
+      err.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    try {
+      const resp = await fetch(e.target.action, { method:'POST', body: new FormData(e.target), headers:{'Accept':'application/json'} });
+      if (resp.ok) {
+        e.target.style.display = 'none';
+        document.getElementById('successScreen').style.display = 'block';
+        window.scrollTo({top:0,behavior:'smooth'});
+      } else { alert('Ошибка отправки. Попробуйте ещё раз.'); }
+    } catch { alert('Ошибка сети. Проверьте подключение.'); }
+  });
+</script>
+</body>
+</html>
