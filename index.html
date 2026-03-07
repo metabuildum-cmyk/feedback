@@ -88,7 +88,7 @@
   <div class="header">
     <div class="logo-line"><div class="logo-dot"></div><span class="logo-text">Метабилдум</span><div class="logo-dot"></div></div>
     <h1>Обратная связь<br>по интенсиву</h1>
-    <p>Ответьте на 11 коротких вопросов — это займёт около 5 минут.</p>
+    <p>Ответьте на 10 коротких вопросов — это займёт около 5 минут.</p>
     <div class="header-divider"></div>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -181,32 +181,20 @@
     </div>
 
     <div class="field">
-      <div class="field-meta"><div class="field-num">9</div><span class="field-tag">Рекомендация &nbsp;·&nbsp; обязательно</span></div>
-      <div class="field-question">Порекомендовали бы вы подобный интенсив коллегам?</div>
-      <div class="rating-wrap">
-        <div class="rating-labels"><span>1 — точно нет</span><span>10 — точно да</span></div>
-        <div class="rating-buttons" id="r9">
-          <button type="button" class="rating-btn" onclick="setRating('r9','q9',1)">1</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',2)">2</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',3)">3</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',4)">4</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',5)">5</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',6)">6</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',7)">7</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',8)">8</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',9)">9</button><button type="button" class="rating-btn" onclick="setRating('r9','q9',10)">10</button>
-        </div>
-      </div>
-      <input type="hidden" name="9_рекомендация_коллегам" id="q9">
+      <div class="field-meta"><div class="field-num">9</div><span class="field-tag">Ваша задача</span></div>
+      <div class="field-question">Опишите задачу из вашей работы, которую хотели бы решить с помощью ИИ. Мы разберём ваши задачи и поделимся готовыми решениями.</div>
+      <textarea name="9_задача_для_ии" placeholder="Опишите задачу..."></textarea>
     </div>
 
     <div class="field">
-      <div class="field-meta"><div class="field-num">10</div><span class="field-tag">Следующий интенсив</span></div>
-      <div class="field-question">Какие темы вы хотели бы разобрать на следующем мероприятии?</div>
-      <textarea name="10_темы_следующего_интенсива" placeholder="Что было бы интересно и полезно изучить..."></textarea>
-    </div>
-
-    <div class="field">
-      <div class="field-meta"><div class="field-num">11</div><span class="field-tag">Имя &nbsp;<span class="field-optional">— необязательно</span></span></div>
+      <div class="field-meta"><div class="field-num">10</div><span class="field-tag">Имя &nbsp;<span class="field-optional">— необязательно</span></span></div>
       <div class="field-question">Как вас зовут?</div>
-      <input type="text" name="11_имя" placeholder="Ваше имя (если хотите)">
+      <input type="text" name="10_имя" placeholder="Ваше имя (если хотите)">
     </div>
 
     <div class="submit-wrap">
       <button type="submit" class="submit-btn">Отправить ответы →</button>
-      <p class="form-error" id="formError">Пожалуйста, ответьте на все обязательные вопросы (1, 2, 3, 7, 8, 9)</p>
+      <p class="form-error" id="formError">Пожалуйста, ответьте на все обязательные вопросы (1, 2, 3, 7, 8)</p>
     </div>
   </form>
 
@@ -254,13 +242,13 @@
     document.getElementById(iId).value = finals.join('; ');
   }
   function updateProgress() {
-    const req = ['q1','q2','q3','q7','q8','q9'];
+    const req = ['q1','q2','q3','q7','q8'];
     const filled = req.filter(id => document.getElementById(id).value).length;
     document.getElementById('progressFill').style.width = (filled/req.length*100)+'%';
   }
   document.getElementById('feedbackForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    const req = ['q1','q2','q3','q7','q8','q9'];
+    const req = ['q1','q2','q3','q7','q8'];
     if (req.some(id => !document.getElementById(id).value)) {
       const err = document.getElementById('formError');
       err.style.display = 'block';
