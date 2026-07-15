@@ -241,6 +241,7 @@
                         <h3 class="step-title">Соберём программу под вашу команду</h3>
                         <p class="step-desc">Подберём формат, темы и сценарии под задачи команды, уровень сотрудников и требования к безопасности.</p>
                         <div class="step-form" id="programInlineForm">
+                            <div class="mtb-hp-wrap" aria-hidden="true"><input id="pi_hp" type="text" name="website" tabindex="-1" autocomplete="off" placeholder="Не заполняйте это поле"></div>
                             <div class="input-group"><input id="pi_name" type="text" placeholder="Ваше имя"></div>
                             <div class="input-row">
                                 <div class="input-group"><input id="pi_phone" type="tel" placeholder="Номер телефона"></div>
@@ -277,6 +278,7 @@
                     </div>
                 </div>
                 <div class="lead-form" id="auditForm">
+                    <div class="mtb-hp-wrap" aria-hidden="true"><input id="au_hp" type="text" name="website" tabindex="-1" autocomplete="off" placeholder="Не заполняйте это поле"></div>
                     <div class="input-group"><input id="au_name" type="text" placeholder="Ваше имя"></div>
                     <div class="input-group"><input id="au_phone" type="tel" placeholder="Номер телефона"></div>
                     <div class="input-group"><input id="au_email" type="email" placeholder="Электронная почта"></div>
@@ -307,6 +309,7 @@
                     </div>
                 </div>
                 <div class="lead-form" id="programForm">
+                    <div class="mtb-hp-wrap" aria-hidden="true"><input id="pr_hp" type="text" name="website" tabindex="-1" autocomplete="off" placeholder="Не заполняйте это поле"></div>
                     <div class="input-group"><input id="pr_name" type="text" placeholder="Ваше имя"></div>
                     <div class="input-group"><input id="pr_phone" type="tel" placeholder="Номер телефона"></div>
                     <div class="input-group"><input id="pr_email" type="email" placeholder="Электронная почта"></div>
@@ -585,6 +588,9 @@
     .mtb-tilda-viewport .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
     /* ---------- Inputs ---------- */
+    /* Honeypot: поле-ловушка для ботов — уводим за экран, недоступно людям */
+    .mtb-tilda-viewport .mtb-hp-wrap { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+
     .mtb-tilda-viewport .input-group input {
         width: 100%; padding: 20px 22px; border: 1.5px solid rgba(125, 89, 237, 0.45);
         background: var(--bg-input); border-radius: 18px; color: #fff;
@@ -769,6 +775,10 @@
 
     // ===== ССЫЛКА НА РАЗВЁРНУТЫЙ GOOGLE APPS SCRIPT =====
     var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzL0LhQTXvNa4y1DfDZDGgjTk6mmiB6u7kumcarWE1o3LTMddsQXeDvROuAuc5ysAANBQ/exec';
+
+    // Анти-спам: метка старта для тайм-трапа + минимальный порог заполнения
+    var MTB_FORM_TS = Date.now();
+    var MTB_MIN_MS  = 2000; // отправку быстрее 2 сек считаем ботом
     // ====================================================
 
     // Переносим оверлеи в body, обёрнутыми в .mtb-tilda-viewport (портал):
@@ -827,6 +837,12 @@
     // ---------- Универсальная отправка формы ----------
     function submitForm(cfg) {
         var fields = cfg.fields, btn = cfg.btn;
+
+        // Анти-спам: honeypot заполнен (бот) ИЛИ отправка слишком быстрая → тихо игнорируем.
+        // Человек honeypot не видит; при ложном срабатывании таймера повторный клик уже проходит.
+        var hpEl = cfg.hp ? document.getElementById(cfg.hp) : null;
+        if ((hpEl && hpEl.value.trim()) || (Date.now() - MTB_FORM_TS < MTB_MIN_MS)) return;
+
         var isValid = true;
         fields.forEach(function(f) {
             var input = document.getElementById(f.id);
@@ -923,7 +939,7 @@
         var piBtn = document.getElementById('programInlineBtn');
         if (piBtn) piBtn.addEventListener('click', function(e) {
             e.stopPropagation();
-            submitForm({ type: 'program', btn: piBtn, fields: [
+            submitForm({ type: 'program', btn: piBtn, hp: 'pi_hp', fields: [
                 { id: 'pi_name', key: 'name' }, { id: 'pi_phone', key: 'phone' },
                 { id: 'pi_company', key: 'company' }, { id: 'pi_email', key: 'email' }
             ]});
@@ -932,7 +948,7 @@
         var auBtn = document.getElementById('auditBtn');
         if (auBtn) auBtn.addEventListener('click', function(e) {
             e.stopPropagation();
-            submitForm({ type: 'audit', btn: auBtn, fields: [
+            submitForm({ type: 'audit', btn: auBtn, hp: 'au_hp', fields: [
                 { id: 'au_name', key: 'name' }, { id: 'au_phone', key: 'phone' }, { id: 'au_email', key: 'email' }
             ]});
         });
@@ -940,7 +956,7 @@
         var prBtn = document.getElementById('programBtn');
         if (prBtn) prBtn.addEventListener('click', function(e) {
             e.stopPropagation();
-            submitForm({ type: 'program', btn: prBtn, fields: [
+            submitForm({ type: 'program', btn: prBtn, hp: 'pr_hp', fields: [
                 { id: 'pr_name', key: 'name' }, { id: 'pr_phone', key: 'phone' }, { id: 'pr_email', key: 'email' }
             ]});
         });
