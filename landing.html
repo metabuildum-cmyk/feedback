@@ -67,19 +67,19 @@
 
                 <div class="problem-grid">
                     <div class="glass-card accent-cyan">
-                        <div class="card-head"><h4>ИИ пробуют, но не встраивают в работу</h4></div>
+                        <div class="card-head"><span class="head-dot"></span><h4>ИИ пробуют, но не встраивают в работу</h4></div>
                         <p>Сотрудники пробуют нейросети для текстов, писем и идей, но не переносят их на реальные задачи отдела: документы, отчёты, таблицы, встречи, регламенты, продажи или HR.</p>
                     </div>
                     <div class="glass-card accent-purple">
-                        <div class="card-head"><h4>Ручная работа съедает ресурс команды</h4></div>
+                        <div class="card-head"><span class="head-dot"></span><h4>Ручная работа съедает ресурс команды</h4></div>
                         <p>Много времени уходит на первичную подготовку: собрать отчёт, проверить документ, найти информацию, сделать выжимку, оформить выводы. ИИ может снять часть этой работы, но команде нужны понятные сценарии применения.</p>
                     </div>
                     <div class="glass-card accent-purple">
-                        <div class="card-head"><h4>Проблемы всплывают слишком поздно</h4></div>
+                        <div class="card-head"><span class="head-dot"></span><h4>Проблемы всплывают слишком поздно</h4></div>
                         <p>Расхождения в документах, просрочки, блокеры в сделках и пробелы в регламентах часто замечают уже тогда, когда они превращаются в переделки, задержки или срочный ручной разбор.</p>
                     </div>
                     <div class="glass-card accent-cyan">
-                        <div class="card-head"><h4>Данные и решения выходят из-под контроля</h4></div>
+                        <div class="card-head"><span class="head-dot"></span><h4>Данные и решения выходят из-под контроля</h4></div>
                         <p>В ИИ могут попасть персональные данные, коммерческая тайна, интеллектуальная собственность. А результат может выглядеть убедительно, но быть ошибочным — поэтому важно закрепить, кто проверяет вывод и отвечает за решение.</p>
                     </div>
                 </div>
@@ -153,23 +153,23 @@
                 <h2 class="section-title left">Отвечаем на типовые вопросы</h2>
                 <div class="faq-grid">
                     <div class="faq-card">
-                        <div class="faq-q">Мы не знаем, с чего начать</div>
+                        <div class="faq-q"><i data-lucide="quote"></i>Мы не знаем, с чего начать</div>
                         <p>Для этого есть диагностика и выбор первых процессов: определяем, где ИИ даст быстрый эффект.</p>
                     </div>
                     <div class="faq-card">
-                        <div class="faq-q">Боимся рисков по данным</div>
+                        <div class="faq-q"><i data-lucide="quote"></i>Боимся рисков по данным</div>
                         <p>В интенсив встроен блок по безопасному использованию ИИ и правилам работы с данными.</p>
                     </div>
                     <div class="faq-card">
-                        <div class="faq-q">У нас нет ответственного за ИИ</div>
+                        <div class="faq-q"><i data-lucide="quote"></i>У нас нет ответственного за ИИ</div>
                         <p>Помогаем определить владельцев пилотов и зоны ответственности внутри компании.</p>
                     </div>
                     <div class="faq-card">
-                        <div class="faq-q">Нам нужны кейсы под нашу отрасль</div>
+                        <div class="faq-q"><i data-lucide="quote"></i>Нам нужны кейсы под нашу отрасль</div>
                         <p>Программа адаптируется под задачи, роли и контекст команды: от документов и отчётов до отраслевой специфики.</p>
                     </div>
                     <div class="faq-card">
-                        <div class="faq-q">Непонятно, как измерить эффект</div>
+                        <div class="faq-q"><i data-lucide="quote"></i>Непонятно, как измерить эффект</div>
                         <p>На диагностике определяем процессы, где можно оценивать экономию времени, снижение ошибок или ускорение работы.</p>
                     </div>
                 </div>
@@ -473,6 +473,9 @@
     .mtb-tilda-viewport .glass-card.accent-cyan .card-head i { color: var(--accent-cyan); }
     .mtb-tilda-viewport .glass-card.accent-purple .card-head i { color: var(--accent-purple); }
     .mtb-tilda-viewport .card-head h4 { font-size: 23px; font-weight: 700; color: #fff; line-height: 1.2; }
+    .mtb-tilda-viewport .card-head .head-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 8px; }
+    .mtb-tilda-viewport .glass-card.accent-cyan .head-dot { background: var(--accent-cyan); box-shadow: 0 0 10px rgba(10, 219, 224, 0.6); }
+    .mtb-tilda-viewport .glass-card.accent-purple .head-dot { background: var(--accent-purple); box-shadow: 0 0 10px rgba(125, 89, 237, 0.6); }
     .mtb-tilda-viewport .glass-card p { color: var(--text-gray); font-size: 17px; line-height: 1.5; }
 
     /* Highlight banner */
