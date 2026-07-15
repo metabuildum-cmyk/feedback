@@ -1,0 +1,1059 @@
+<meta charset="UTF-8">
+
+<!-- Подключение шрифтов и иконок -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- Основной изолированный контейнер для Тильды -->
+<div class="mtb-tilda-viewport">
+
+    <div id="canvas-container"></div>
+
+    <div class="page-wrapper">
+        <div class="container">
+
+            <header>
+                <a href="https://metabuildum.ru" class="logo" target="_blank">
+                    <svg class="header-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 140">
+                        <defs>
+                            <linearGradient id="glow-grad" x1="0%" y1="0%" x2="200%" y2="200%">
+                                <stop offset="0%" stop-color="#ffffff" />
+                                <stop offset="25%" stop-color="#a78bfa" />
+                                <stop offset="50%" stop-color="#7d59ed" />
+                                <stop offset="75%" stop-color="#a78bfa" />
+                                <stop offset="100%" stop-color="#ffffff" />
+                            </linearGradient>
+                        </defs>
+                        <text x="0" y="68" class="animated-main-text" font-family="'Inter', sans-serif" font-weight="700" font-size="56" letter-spacing="-1">Метабилдум</text>
+                        <text x="2" y="110" class="animated-sub-text" font-family="'Inter', sans-serif" font-weight="300" font-size="23" fill="#a1a3bd" letter-spacing="1">цифровая строительная академия</text>
+                    </svg>
+                </a>
+            </header>
+
+            <!-- ============ HERO ============ -->
+            <section class="hero">
+                <h1 class="fade-in-up">Корпоративный интенсив по ИИ<br>для вашей команды</h1>
+                <p class="hero-desc fade-in-up">
+                    Интенсив под запрос компании: практика на рабочих задачах, сценарии применения ИИ, правила безопасности и поддержка после обучения.
+                </p>
+                <div class="hero-actions fade-in-up">
+                    <button type="button" class="cyber-btn" data-open="program">Подобрать программу</button>
+                    <button type="button" class="cyber-btn ghost" data-open="audit">Бесплатный аудит</button>
+                </div>
+
+                <div class="feature-grid fade-in-up">
+                    <div class="feature-card">
+                        <i data-lucide="flask-conical" class="feature-icon cyan"></i>
+                        <div class="feature-title cyan">Практика</div>
+                        <div class="feature-desc">на рабочих задачах компании</div>
+                    </div>
+                    <div class="feature-card">
+                        <i data-lucide="sliders-horizontal" class="feature-icon purple"></i>
+                        <div class="feature-title purple">Под запрос</div>
+                        <div class="feature-desc">адаптируем программу и длительность</div>
+                    </div>
+                    <div class="feature-card">
+                        <i data-lucide="shield-check" class="feature-icon cyan"></i>
+                        <div class="feature-title cyan">Безопасно</div>
+                        <div class="feature-desc">разбираем риски и правила ИИ</div>
+                    </div>
+                    <div class="feature-card">
+                        <i data-lucide="life-buoy" class="feature-icon purple"></i>
+                        <div class="feature-title purple">Поддержка</div>
+                        <div class="feature-desc">30 дней после интенсива</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ БЛОК 02 — Когда нужен интенсив ============ -->
+            <section class="fade-in-up">
+                <span class="section-eyebrow">02</span>
+                <h2 class="section-title">Когда компании нужен интенсив по ИИ</h2>
+
+                <div class="problem-grid">
+                    <div class="glass-card accent-cyan">
+                        <div class="card-head"><i data-lucide="zap-off"></i><h4>ИИ пробуют, но не встраивают в работу</h4></div>
+                        <p>Сотрудники пробуют нейросети для текстов, писем и идей, но не переносят их на реальные задачи отдела: документы, отчёты, таблицы, встречи, регламенты, продажи или HR.</p>
+                    </div>
+                    <div class="glass-card accent-purple">
+                        <div class="card-head"><i data-lucide="clock"></i><h4>Ручная работа съедает ресурс команды</h4></div>
+                        <p>Много времени уходит на первичную подготовку: собрать отчёт, проверить документ, найти информацию, сделать выжимку, оформить выводы. ИИ может снять часть этой работы, но команде нужны понятные сценарии применения.</p>
+                    </div>
+                    <div class="glass-card accent-purple">
+                        <div class="card-head"><i data-lucide="alert-triangle"></i><h4>Проблемы всплывают слишком поздно</h4></div>
+                        <p>Расхождения в документах, просрочки, блокеры в сделках и пробелы в регламентах часто замечают уже тогда, когда они превращаются в переделки, задержки или срочный ручной разбор.</p>
+                    </div>
+                    <div class="glass-card accent-cyan">
+                        <div class="card-head"><i data-lucide="shield-alert"></i><h4>Данные и решения выходят из-под контроля</h4></div>
+                        <p>В ИИ могут попасть персональные данные, коммерческая тайна, интеллектуальная собственность. А результат может выглядеть убедительно, но быть ошибочным — поэтому важно закрепить, кто проверяет вывод и отвечает за решение.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-banner">
+                    <p class="highlight-main">Интенсив помогает перевести ИИ из разовых проб в управляемую рабочую практику:</p>
+                    <p class="highlight-sub">понятные сценарии · правила безопасности · план внедрения</p>
+                </div>
+
+                <div class="cta-row">
+                    <div class="cta-row-text">
+                        <h3>Начните с экспресс-аудита процессов</h3>
+                        <p>За 20 минут определим, где ИИ сможет дать быстрый эффект в вашей компании</p>
+                    </div>
+                    <button type="button" class="cyber-btn" data-open="audit">Оставить заявку на аудит</button>
+                </div>
+            </section>
+
+            <!-- ============ Что останется у компании ============ -->
+            <section class="fade-in-up">
+                <h2 class="section-title left">Что останется у компании<br>после интенсива</h2>
+                <p class="section-subtitle left">Рабочий комплект для применения ИИ в команде: сценарии, инструменты, правила безопасности и поддержка после обучения.</p>
+
+                <div class="deliverables">
+                    <div class="deliver-row accent-cyan">
+                        <div class="deliver-icon cyan"><i data-lucide="file-text"></i></div>
+                        <h4>Готовые сценарии применения ИИ на рабочих задачах</h4>
+                        <p>Готовые сценарии для документов, отчётов, таблиц, встреч, продаж, HR, регламентов или проектной работы. В каждом сценарии понятно: что делает ИИ, что проверяет человек и какой результат должен получиться.</p>
+                    </div>
+                    <div class="deliver-row accent-purple">
+                        <div class="deliver-icon purple"><i data-lucide="shield-check"></i></div>
+                        <h4>Регламент безопасного использования ИИ</h4>
+                        <p>Правила работы с персональными данными, коммерческой тайной, договорами, финмоделями, внутренними документами и интеллектуальной собственностью.</p>
+                    </div>
+                    <div class="deliver-row accent-cyan">
+                        <div class="deliver-icon cyan"><i data-lucide="route"></i></div>
+                        <h4>Карта «задача → инструмент → проверка»</h4>
+                        <p>Что можно поручить ИИ, какой сервис выбрать, что должен проверить человек и где остаётся ответственность сотрудника. Отдельно разбираем, как работать с зарубежными сервисами и корпоративными доступами.</p>
+                    </div>
+                    <div class="deliver-row accent-purple">
+                        <div class="deliver-icon purple"><i data-lucide="life-buoy"></i></div>
+                        <h4>Поддержка 30 дней после интенсива</h4>
+                        <p>После обучения команда может задавать вопросы, уточнять сценарии и разбирать сложности, которые появляются уже в рабочих задачах.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ Безопасность — отдельный блок ============ -->
+            <section class="fade-in-up">
+                <div class="security-grid">
+                    <div class="security-left">
+                        <h2 class="section-title left">Безопасное использование ИИ — отдельный блок программы</h2>
+                        <p class="security-lead">На интенсиве разбираем, как:</p>
+                        <ul class="security-list">
+                            <li><i data-lucide="check"></i>защищать персональные и коммерческие данные;</li>
+                            <li><i data-lucide="check"></i>работать с договорами, финмоделями и внутренними документами;</li>
+                            <li><i data-lucide="check"></i>не передавать в ИИ интеллектуальную собственность компании;</li>
+                            <li><i data-lucide="check"></i>проверять ответы ИИ и закреплять ответственность;</li>
+                            <li><i data-lucide="check"></i>ввести правила использования ИИ внутри команды.</li>
+                        </ul>
+                    </div>
+                    <div class="security-card">
+                        <div class="security-card-icon"><i data-lucide="file-lock-2"></i></div>
+                        <h3>Краткая инструкция по безопасности ИИ</h3>
+                        <p>Скачайте инструкцию безопасного использования ИИ: какие данные нельзя загружать, какие правила ввести в команде.</p>
+                        <button type="button" class="cyber-btn ghost" data-open="audit">
+                            <i data-lucide="download" style="width:18px;height:18px;"></i>Скачать инструкцию
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ FAQ — Отвечаем на типовые вопросы ============ -->
+            <section class="fade-in-up">
+                <h2 class="section-title">Отвечаем на типовые вопросы</h2>
+                <div class="faq-grid">
+                    <div class="faq-card">
+                        <div class="faq-q"><i data-lucide="quote"></i>«Мы не знаем, с чего начать»</div>
+                        <p>Для этого есть диагностика и выбор первых процессов: определяем, где ИИ даст быстрый эффект.</p>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-q"><i data-lucide="quote"></i>«Боимся рисков по данным»</div>
+                        <p>В интенсив встроен блок по безопасному использованию ИИ и правилам работы с данными.</p>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-q"><i data-lucide="quote"></i>«У нас нет ответственного за ИИ»</div>
+                        <p>Помогаем определить владельцев пилотов и зоны ответственности внутри компании.</p>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-q"><i data-lucide="quote"></i>«Нам нужны кейсы под нашу отрасль»</div>
+                        <p>Программа адаптируется под задачи, роли и контекст команды: от документов и отчётов до отраслевой специфики.</p>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-q"><i data-lucide="quote"></i>«Непонятно, как измерить эффект»</div>
+                        <p>На диагностике определяем процессы, где можно оценивать экономию времени, снижение ошибок или ускорение работы.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ CTA-баннер аудит ============ -->
+            <section class="fade-in-up cta-section">
+                <div class="cta-banner">
+                    <div class="cta-banner-text">
+                        <h3>Начните с экспресс-аудита процессов</h3>
+                        <p>Ответим на вопросы и покажем, где ИИ может дать быстрый эффект именно в вашей компании</p>
+                    </div>
+                    <button type="button" class="cyber-btn" data-open="audit">Оставить заявку на аудит</button>
+                </div>
+            </section>
+
+            <!-- ============ Примеры задач ============ -->
+            <section class="fade-in-up">
+                <h2 class="section-title left">Примеры задач, с которыми<br>работаем на интенсиве</h2>
+                <p class="section-subtitle left">разбираем не абстрактные промпты, а рабочие задачи команды</p>
+
+                <div class="tasks-grid">
+                    <div class="glass-card task-card accent-cyan">
+                        <div class="card-head"><i data-lucide="file-signature"></i><h4>Документы и договоры</h4></div>
+                        <p>Разбор длинных документов, поиск рисков, спорных условий, обязательств и вопросов для проверки специалистом.</p>
+                    </div>
+                    <div class="glass-card task-card accent-purple">
+                        <div class="card-head"><i data-lucide="line-chart"></i><h4>Финансы и управленческая отчётность</h4></div>
+                        <p>Анализ таблиц, финмоделей и отчётов: поиск отклонений, слабых мест, аномалий и подготовка выводов для руководителя.</p>
+                    </div>
+                    <div class="glass-card task-card accent-cyan">
+                        <div class="card-head"><i data-lucide="table"></i><h4>Отчёты, таблицы и аналитика</h4></div>
+                        <p>Выжимки, поиск отклонений, подготовка выводов, дашбордов и управленческих материалов.</p>
+                    </div>
+                    <div class="glass-card task-card accent-purple">
+                        <div class="card-head"><i data-lucide="phone-call"></i><h4>Клиентские встречи и продажи</h4></div>
+                        <p>Анализ встреч, блокеров, обещаний без владельца, следующих шагов и причин замедления сделки.</p>
+                    </div>
+                    <div class="glass-card task-card accent-cyan">
+                        <div class="card-head"><i data-lucide="users"></i><h4>HR и подбор</h4></div>
+                        <p>Сравнительная матрица кандидатов, shortlist, сильные стороны, риски и вопросы для интервью.</p>
+                    </div>
+                    <div class="glass-card task-card accent-purple">
+                        <div class="card-head"><i data-lucide="database"></i><h4>Корпоративная база знаний</h4></div>
+                        <p>Ответы по внутренним регламентам, ссылки на источники и выявление пробелов в документах компании.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ Выберите удобный следующий шаг — две ФОС ============ -->
+            <section id="callback" class="fade-in-up">
+                <h2 class="section-title">Выберите удобный следующий шаг</h2>
+
+                <div class="steps-grid">
+                    <!-- Левая карточка: аудит -->
+                    <div class="step-card accent-purple">
+                        <h3 class="step-title cyan">Не уверены какие из ваших процессов можно автоматизировать?</h3>
+                        <p class="step-desc">Начните с бесплатного экспресс аудита. За 20 минут определим, где ИИ может дать быстрый эффект, какие риски стоит учесть и кого обучать в первую очередь.</p>
+                        <div class="step-points">
+                            <div class="step-point"><i data-lucide="check-circle-2"></i><div><strong>Выявим 3–5 процессов</strong><span>для применения ИИ</span></div></div>
+                            <div class="step-point"><i data-lucide="check-circle-2"></i><div><strong>Подберём формат интенсива</strong><span>под команду</span></div></div>
+                            <div class="step-point"><i data-lucide="check-circle-2"></i><div><strong>Расскажем о рисках данных</strong><span>что стоит учесть заранее</span></div></div>
+                        </div>
+                        <button type="button" class="cyber-btn cyan-btn full" data-open="audit">Оставить заявку на аудит <i data-lucide="arrow-right" style="width:20px;height:20px;"></i></button>
+                    </div>
+
+                    <!-- Правая карточка: программа (инлайн-форма) -->
+                    <div class="step-card accent-cyan">
+                        <h3 class="step-title">Соберём программу под вашу команду</h3>
+                        <p class="step-desc">Подберём формат, темы и сценарии под задачи команды, уровень сотрудников и требования к безопасности.</p>
+                        <div class="step-form" id="programInlineForm">
+                            <div class="input-group"><input id="pi_name" type="text" placeholder="Ваше имя"></div>
+                            <div class="input-row">
+                                <div class="input-group"><input id="pi_phone" type="tel" placeholder="Номер телефона"></div>
+                                <div class="input-group"><input id="pi_company" type="text" placeholder="Название компании"></div>
+                            </div>
+                            <div class="input-group"><input id="pi_email" type="email" placeholder="Электронная почта"></div>
+                            <button type="button" class="cyber-btn full" id="programInlineBtn">Собрать программу <i data-lucide="arrow-right" style="width:20px;height:20px;"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="privacy-text">
+                    Отправляя заявку, вы соглашаетесь на <a href="https://disk.yandex.ru/i/z0XKE2oJPF2jdA" target="_blank" rel="noopener noreferrer">обработку персональных данных</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <button id="scrollTopBtn" aria-label="Наверх"><i data-lucide="chevron-up"></i></button>
+
+    <!-- ===== ПОПАП: Бесплатный экспресс-аудит ===== -->
+    <div id="auditPopup" class="lead-overlay">
+        <div class="lead-window" data-stop>
+            <button class="lead-close" data-close aria-label="Закрыть"><i data-lucide="x"></i></button>
+            <div class="lead-grid">
+                <div class="lead-info">
+                    <h3>Бесплатный экспресс-аудит</h3>
+                    <p class="lead-sub">За 20 минут определим, где ИИ может дать быстрый эффект, какие риски учесть и кого обучать первым.</p>
+                    <div class="lead-benefits">
+                        <div class="lead-benefit"><span class="dot cyan"></span><div><strong>3–5 процессов для первого запуска ИИ</strong><span>для наиболее эффективного применения ИИ</span></div></div>
+                        <div class="lead-benefit"><span class="dot purple"></span><div><strong>Рекомендацию по формату интенсива</strong><span>кого обучать, в каком формате и с каким фокусом</span></div></div>
+                        <div class="lead-benefit"><span class="dot cyan"></span><div><strong>Карту рисков по данным</strong><span>что нельзя загружать в ИИ и где нужен контроль</span></div></div>
+                        <div class="lead-benefit"><span class="dot purple"></span><div><strong>Первый план действий</strong><span>с чего начать без хаотичных экспериментов</span></div></div>
+                    </div>
+                </div>
+                <div class="lead-form" id="auditForm">
+                    <div class="input-group"><input id="au_name" type="text" placeholder="Ваше имя"></div>
+                    <div class="input-group"><input id="au_phone" type="tel" placeholder="Номер телефона"></div>
+                    <div class="input-group"><input id="au_email" type="email" placeholder="Электронная почта"></div>
+                    <button type="button" class="cyber-btn cyan-btn full" id="auditBtn">Оставить заявку</button>
+                    <div class="lead-privacy">Отправляя заявку, вы соглашаетесь на <a href="https://disk.yandex.ru/i/z0XKE2oJPF2jdA" target="_blank" rel="noopener noreferrer">обработку персональных данных</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ПОПАП: Соберём программу под вашу команду ===== -->
+    <div id="programPopup" class="lead-overlay">
+        <div class="lead-window" data-stop>
+            <button class="lead-close" data-close aria-label="Закрыть"><i data-lucide="x"></i></button>
+            <div class="lead-grid">
+                <div class="lead-info">
+                    <h3>Соберём программу под вашу команду</h3>
+                    <p class="lead-sub">Подберём формат, темы и сценарии под задачи команды, уровень сотрудников и требования к безопасности.</p>
+                    <div class="lead-prep">
+                        <p class="lead-prep-title">Подготовим для вас:</p>
+                        <ul>
+                            <li>формат и длительность интенсива;</li>
+                            <li>темы под задачи вашей команды;</li>
+                            <li>примеры ИИ-сценариев для практики;</li>
+                            <li>рекомендации, кого обучать первым;</li>
+                            <li>блок по безопасности данных.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="lead-form" id="programForm">
+                    <div class="input-group"><input id="pr_name" type="text" placeholder="Ваше имя"></div>
+                    <div class="input-group"><input id="pr_phone" type="tel" placeholder="Номер телефона"></div>
+                    <div class="input-group"><input id="pr_email" type="email" placeholder="Электронная почта"></div>
+                    <button type="button" class="cyber-btn ghost-white full" id="programBtn">Получить программу под команду <i data-lucide="arrow-right" style="width:20px;height:20px;"></i></button>
+                    <div class="lead-privacy">Отправляя заявку, вы соглашаетесь на <a href="https://disk.yandex.ru/i/z0XKE2oJPF2jdA" target="_blank" rel="noopener noreferrer">обработку персональных данных</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Окно Спасибо / Ошибка ===== -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-window" id="modalWindow">
+            <div class="modal-icon" id="modalIcon"><i data-lucide="party-popper"></i></div>
+            <h3 id="modalTitle">Спасибо за заявку!</h3>
+            <p id="modalDesc">Наш эксперт уже получил ваши данные. В ближайшее время мы свяжемся с вами: всё подробно расскажем, покажем примеры готовых ИИ-решений и обсудим программу под ваши задачи.</p>
+            <button class="cyber-btn" id="modalCloseBtn" style="padding: 12px 34px;" onclick="window.closeCyberModal()">Отлично, жду</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .mtb-tilda-viewport {
+        --bg-black: #040406;
+        --bg-card: #06060a;
+        --bg-card2: #090811;
+        --bg-input: #09080d;
+        --bg-highlight: #130e26;
+        --bg-cta: #0e0b1b;
+        --accent-purple: #7d59ed;
+        --accent-cyan: #0adbe0;
+        --text-white: #ffffff;
+        --text-gray: #a1a3bd;
+        --border-cyan: rgba(10, 219, 224, 0.42);
+        --border-purple: rgba(125, 89, 237, 0.42);
+
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-black);
+        color: var(--text-white);
+        line-height: 1.6;
+        position: relative;
+        width: 100%;
+    }
+
+    .mtb-tilda-viewport * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Портал: обёртки оверлеев, перенесённых в <body>. Сохраняют scoped-стили,
+       но не рисуют фон/aurora и не занимают место в потоке. */
+    .mtb-tilda-viewport.mtb-portal { background: transparent !important; width: auto; }
+    .mtb-tilda-viewport.mtb-portal::before { display: none !important; }
+
+    .mtb-tilda-viewport #canvas-container {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.9;
+    }
+
+    .mtb-tilda-viewport .page-wrapper {
+        position: relative;
+        z-index: 2;
+        background: linear-gradient(180deg, rgba(4,4,6,0) 0%, rgba(4,4,6,0.7) 30%, var(--bg-black) 100%);
+    }
+
+    .mtb-tilda-viewport .container { max-width: 1240px; margin: 0 auto; padding: 0 30px; width: 100%; }
+
+    /* ---------- Header / Logo ---------- */
+    .mtb-tilda-viewport header {
+        padding: 30px 0;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        width: 100%;
+    }
+    .mtb-tilda-viewport .logo { display: flex; align-items: center; text-decoration: none; }
+    .mtb-tilda-viewport .header-svg { width: 440px; height: 86px; }
+
+    @keyframes logoReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0% 0 0); } }
+    @keyframes gradientMove { 0% { opacity: 0.8; } 50% { opacity: 1; filter: drop-shadow(0 0 15px rgba(125, 89, 237, 0.5)); } 100% { opacity: 0.8; } }
+    @keyframes subReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .mtb-tilda-viewport .animated-main-text { fill: url(#glow-grad); animation: logoReveal 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards, gradientMove 4s ease-in-out infinite; }
+    .mtb-tilda-viewport .animated-sub-text { opacity: 0; animation: subReveal 1s cubic-bezier(0.4, 0, 0.2, 1) 0.8s forwards; }
+
+    /* ---------- Buttons ---------- */
+    .mtb-tilda-viewport .cyber-btn {
+        display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+        background: #ffffff; color: var(--accent-purple);
+        padding: 18px 36px; border-radius: 36px; font-family: 'Inter', sans-serif;
+        font-weight: 700; font-size: 16px; text-decoration: none;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        box-shadow: 0 18px 36px rgba(64, 31, 191, 0.30); border: 2px solid rgba(255,255,255,0.75);
+        cursor: pointer; text-align: center; width: max-content; line-height: 1.15;
+    }
+    .mtb-tilda-viewport .cyber-btn:hover { transform: translateY(-2px); box-shadow: 0 22px 46px rgba(125, 89, 237, 0.45); }
+    .mtb-tilda-viewport .cyber-btn.ghost {
+        background: rgba(125, 89, 237, 0.08); color: #d9ccff;
+        border: 1.5px solid rgba(125, 89, 237, 0.6); box-shadow: none;
+    }
+    .mtb-tilda-viewport .cyber-btn.ghost:hover { background: rgba(125, 89, 237, 0.18); border-color: var(--accent-purple); color: #fff; }
+    .mtb-tilda-viewport .cyber-btn.cyan-btn {
+        background: var(--accent-cyan); color: #040406; border: 2px solid rgba(10, 219, 224, 0.75);
+        box-shadow: 0 18px 34px rgba(77, 46, 191, 0.5);
+    }
+    .mtb-tilda-viewport .cyber-btn.cyan-btn:hover { box-shadow: 0 22px 46px rgba(10, 219, 224, 0.4); filter: brightness(1.05); }
+    .mtb-tilda-viewport .cyber-btn.ghost-white { background: #fff; color: var(--accent-purple); border: 2px solid rgba(255,255,255,0.75); }
+    .mtb-tilda-viewport .cyber-btn.full { width: 100%; }
+    .mtb-tilda-viewport .cyber-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+    .mtb-tilda-viewport .cyber-btn i { flex-shrink: 0; }
+
+    /* ---------- Hero ---------- */
+    .mtb-tilda-viewport .hero { padding: 80px 0 90px 0; text-align: center; width: 100%; }
+    .mtb-tilda-viewport h1 {
+        font-family: 'Inter', sans-serif; font-size: 58px; line-height: 1.08; font-weight: 800;
+        letter-spacing: -1.5px; margin-bottom: 26px; color: #fff;
+        background: linear-gradient(90deg, #ffffff 0%, #e2d9ff 20%, #b7a2ff 40%, #7d59ed 55%, #ffffff 70%, #e2d9ff 90%, #ffffff 100%);
+        background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text; animation: shimmerText 8s linear infinite;
+    }
+    .mtb-tilda-viewport .hero-desc { font-size: 19px; color: var(--text-gray); max-width: 780px; margin: 0 auto 36px auto; font-weight: 400; }
+    .mtb-tilda-viewport .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .mtb-tilda-viewport .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 70px; width: 100%; }
+    .mtb-tilda-viewport .feature-card {
+        background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 22px; padding: 28px 24px; text-align: left; transition: transform 0.3s, border-color 0.3s;
+    }
+    .mtb-tilda-viewport .feature-card:hover { transform: translateY(-4px); border-color: var(--border-cyan); }
+    .mtb-tilda-viewport .feature-icon { width: 30px; height: 30px; margin-bottom: 16px; }
+    .mtb-tilda-viewport .feature-icon.cyan { color: var(--accent-cyan); }
+    .mtb-tilda-viewport .feature-icon.purple { color: var(--accent-purple); }
+    .mtb-tilda-viewport .feature-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .mtb-tilda-viewport .feature-title.cyan { color: var(--accent-cyan); }
+    .mtb-tilda-viewport .feature-title.purple { color: #a78bfa; }
+    .mtb-tilda-viewport .feature-desc { color: var(--text-gray); font-size: 14.5px; }
+
+    /* ---------- Section shell ---------- */
+    .mtb-tilda-viewport section { padding: 80px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .mtb-tilda-viewport .hero { border-top: none; }
+    .mtb-tilda-viewport .section-eyebrow {
+        font-family: 'Inter', sans-serif; font-size: 60px; font-weight: 800; line-height: 1;
+        color: transparent; -webkit-text-stroke: 1.5px rgba(125, 89, 237, 0.55);
+        display: block; margin-bottom: 6px; letter-spacing: 2px; align-self: flex-start;
+    }
+    .mtb-tilda-viewport .section-title { font-family: 'Inter', sans-serif; font-size: 46px; font-weight: 800; letter-spacing: -1px; text-align: center; margin-bottom: 14px; width: 100%; color: #fff; line-height: 1.12; }
+    .mtb-tilda-viewport .section-title.left { text-align: left; }
+    .mtb-tilda-viewport .section-subtitle { text-align: center; color: var(--text-gray); font-size: 19px; margin-bottom: 46px; width: 100%; max-width: 940px; }
+    .mtb-tilda-viewport .section-subtitle.left { text-align: left; margin-right: auto; }
+
+    /* ---------- Glass cards (problems / tasks) ---------- */
+    .mtb-tilda-viewport .problem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; width: 100%; margin-top: 20px; }
+    .mtb-tilda-viewport .glass-card {
+        background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 26px; padding: 30px 32px; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .mtb-tilda-viewport .glass-card.accent-cyan { border-color: var(--border-cyan); }
+    .mtb-tilda-viewport .glass-card.accent-purple { border-color: var(--border-purple); }
+    .mtb-tilda-viewport .glass-card:hover { transform: translateY(-4px); }
+    .mtb-tilda-viewport .glass-card.accent-cyan:hover { border-color: rgba(10, 219, 224, 0.8); box-shadow: 0 18px 44px rgba(10, 219, 224, 0.10); }
+    .mtb-tilda-viewport .glass-card.accent-purple:hover { border-color: rgba(125, 89, 237, 0.85); box-shadow: 0 18px 44px rgba(125, 89, 237, 0.14); }
+    .mtb-tilda-viewport .card-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+    .mtb-tilda-viewport .card-head i { width: 26px; height: 26px; flex-shrink: 0; margin-top: 2px; }
+    .mtb-tilda-viewport .glass-card.accent-cyan .card-head i { color: var(--accent-cyan); }
+    .mtb-tilda-viewport .glass-card.accent-purple .card-head i { color: var(--accent-purple); }
+    .mtb-tilda-viewport .card-head h4 { font-size: 23px; font-weight: 700; color: #fff; line-height: 1.2; }
+    .mtb-tilda-viewport .glass-card p { color: var(--text-gray); font-size: 17px; line-height: 1.5; }
+
+    /* Highlight banner */
+    .mtb-tilda-viewport .highlight-banner {
+        margin-top: 26px; width: 100%; background: var(--bg-highlight);
+        border: 1px solid rgba(10, 219, 224, 0.48); border-radius: 30px;
+        padding: 34px 40px; text-align: center;
+    }
+    .mtb-tilda-viewport .highlight-main { font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .mtb-tilda-viewport .highlight-sub { font-size: 22px; font-weight: 700; color: var(--accent-cyan); }
+
+    /* CTA row (inline audit) */
+    .mtb-tilda-viewport .cta-row {
+        margin-top: 22px; width: 100%; background: var(--bg-cta);
+        border: 1px solid rgba(125, 89, 237, 0.55); border-radius: 22px;
+        padding: 26px 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+        box-shadow: 0 16px 32px rgba(51, 20, 140, 0.32);
+    }
+    .mtb-tilda-viewport .cta-row-text h3 { font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .mtb-tilda-viewport .cta-row-text p { font-size: 16px; color: var(--accent-cyan); font-weight: 500; }
+    .mtb-tilda-viewport .cta-row .cyber-btn { flex-shrink: 0; }
+
+    /* ---------- Deliverables (Что останется) ---------- */
+    .mtb-tilda-viewport .deliverables { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+    .mtb-tilda-viewport .deliver-row {
+        display: grid; grid-template-columns: 60px 320px 1fr; align-items: center; gap: 20px;
+        background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 26px; padding: 26px 34px; transition: transform 0.3s, border-color 0.3s;
+    }
+    .mtb-tilda-viewport .deliver-row.accent-cyan { border-color: var(--border-cyan); }
+    .mtb-tilda-viewport .deliver-row.accent-purple { border-color: var(--border-purple); }
+    .mtb-tilda-viewport .deliver-row:hover { transform: translateX(4px); }
+    .mtb-tilda-viewport .deliver-icon { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mtb-tilda-viewport .deliver-icon i { width: 26px; height: 26px; }
+    .mtb-tilda-viewport .deliver-icon.cyan { background: rgba(10, 219, 224, 0.10); color: var(--accent-cyan); border: 1px solid rgba(10,219,224,0.3); }
+    .mtb-tilda-viewport .deliver-icon.purple { background: rgba(125, 89, 237, 0.10); color: var(--accent-purple); border: 1px solid rgba(125,89,237,0.3); }
+    .mtb-tilda-viewport .deliver-row h4 { font-size: 22px; font-weight: 700; color: #fff; line-height: 1.25; }
+    .mtb-tilda-viewport .deliver-row p { color: var(--text-gray); font-size: 17px; line-height: 1.5; }
+
+    /* ---------- Security block ---------- */
+    .mtb-tilda-viewport .security-grid { display: grid; grid-template-columns: 1fr 420px; gap: 40px; width: 100%; align-items: start; }
+    .mtb-tilda-viewport .security-left .section-title { margin-bottom: 26px; }
+    .mtb-tilda-viewport .security-lead { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 20px; }
+    .mtb-tilda-viewport .security-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .mtb-tilda-viewport .security-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 17.5px; color: #d7dae8; line-height: 1.45; }
+    .mtb-tilda-viewport .security-list li i { width: 22px; height: 22px; color: var(--accent-cyan); flex-shrink: 0; margin-top: 2px; }
+    .mtb-tilda-viewport .security-card {
+        background: var(--bg-highlight); border: 1px solid rgba(10, 219, 224, 0.42);
+        border-radius: 28px; padding: 34px 32px; position: sticky; top: 30px;
+    }
+    .mtb-tilda-viewport .security-card-icon { width: 56px; height: 56px; border-radius: 16px; background: rgba(10,219,224,0.10); border: 1px solid rgba(10,219,224,0.3); color: var(--accent-cyan); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .mtb-tilda-viewport .security-card-icon i { width: 28px; height: 28px; }
+    .mtb-tilda-viewport .security-card h3 { font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 12px; line-height: 1.2; }
+    .mtb-tilda-viewport .security-card p { color: var(--text-gray); font-size: 16px; margin-bottom: 26px; line-height: 1.5; }
+    .mtb-tilda-viewport .security-card .cyber-btn { width: 100%; }
+
+    /* ---------- FAQ ---------- */
+    .mtb-tilda-viewport .faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; }
+    .mtb-tilda-viewport .faq-card {
+        background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 22px; padding: 28px 26px; transition: transform 0.3s, border-color 0.3s;
+    }
+    .mtb-tilda-viewport .faq-card:hover { transform: translateY(-4px); border-color: var(--border-purple); }
+    .mtb-tilda-viewport .faq-q { display: flex; align-items: flex-start; gap: 10px; font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 12px; line-height: 1.25; }
+    .mtb-tilda-viewport .faq-q i { width: 20px; height: 20px; color: var(--accent-purple); flex-shrink: 0; margin-top: 3px; }
+    .mtb-tilda-viewport .faq-card p { color: var(--text-gray); font-size: 16px; line-height: 1.5; }
+
+    /* ---------- CTA banner ---------- */
+    .mtb-tilda-viewport .cta-section { padding: 40px 0; }
+    .mtb-tilda-viewport .cta-banner {
+        width: 100%; background: linear-gradient(135deg, rgba(125,89,237,0.14) 0%, var(--bg-cta) 60%);
+        border: 1.5px solid rgba(125, 89, 237, 0.6); border-radius: 30px;
+        padding: 40px 46px; display: flex; align-items: center; justify-content: space-between; gap: 30px;
+        box-shadow: 0 20px 50px rgba(51, 20, 140, 0.25);
+    }
+    .mtb-tilda-viewport .cta-banner-text h3 { font-size: 30px; font-weight: 800; color: #fff; margin-bottom: 8px; letter-spacing: -0.5px; }
+    .mtb-tilda-viewport .cta-banner-text p { font-size: 17px; color: var(--text-gray); max-width: 560px; }
+    .mtb-tilda-viewport .cta-banner .cyber-btn { flex-shrink: 0; }
+
+    /* ---------- Tasks grid ---------- */
+    .mtb-tilda-viewport .tasks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; }
+    .mtb-tilda-viewport .task-card { padding: 28px 26px; border-radius: 24px; }
+    .mtb-tilda-viewport .task-card .card-head { align-items: center; gap: 12px; margin-bottom: 14px; }
+    .mtb-tilda-viewport .task-card .card-head i { width: 24px; height: 24px; margin-top: 0; }
+    .mtb-tilda-viewport .task-card .card-head h4 { font-size: 21px; }
+    .mtb-tilda-viewport .task-card p { font-size: 16px; }
+
+    /* ---------- Steps (две ФОС) ---------- */
+    .mtb-tilda-viewport .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; width: 100%; margin-top: 10px; }
+    .mtb-tilda-viewport .step-card {
+        background: var(--bg-card2); border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 34px; padding: 42px 40px; display: flex; flex-direction: column;
+    }
+    .mtb-tilda-viewport .step-card.accent-purple { border-color: rgba(125, 89, 237, 0.75); }
+    .mtb-tilda-viewport .step-card.accent-cyan { border-color: rgba(10, 219, 224, 0.75); }
+    .mtb-tilda-viewport .step-title { font-size: 30px; font-weight: 800; color: #fff; margin-bottom: 16px; line-height: 1.15; letter-spacing: -0.5px; }
+    .mtb-tilda-viewport .step-title.cyan { color: var(--accent-cyan); }
+    .mtb-tilda-viewport .step-desc { color: var(--text-gray); font-size: 17px; line-height: 1.5; margin-bottom: 26px; }
+    .mtb-tilda-viewport .step-points { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .mtb-tilda-viewport .step-point { display: flex; align-items: flex-start; gap: 12px; }
+    .mtb-tilda-viewport .step-point i { width: 24px; height: 24px; color: var(--accent-cyan); flex-shrink: 0; margin-top: 2px; }
+    .mtb-tilda-viewport .step-point strong { display: block; font-size: 17px; font-weight: 700; color: #fff; }
+    .mtb-tilda-viewport .step-point span { display: block; font-size: 15px; color: var(--text-gray); }
+    .mtb-tilda-viewport .step-card .cyber-btn { margin-top: auto; }
+
+    .mtb-tilda-viewport .step-form { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+    .mtb-tilda-viewport .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* ---------- Inputs ---------- */
+    .mtb-tilda-viewport .input-group input {
+        width: 100%; padding: 20px 22px; border: 1.5px solid rgba(125, 89, 237, 0.45);
+        background: var(--bg-input); border-radius: 18px; color: #fff;
+        font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 500; outline: none;
+        transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+    .mtb-tilda-viewport .input-group input:focus { border-color: var(--accent-cyan); background: #000; }
+    .mtb-tilda-viewport .input-group input::placeholder { color: var(--text-gray); }
+
+    /* ---------- Privacy ---------- */
+    .mtb-tilda-viewport .privacy-text { font-size: 13px; color: #6b6f86; text-align: center; margin-top: 26px; width: 100%; }
+    .mtb-tilda-viewport .privacy-text a { color: var(--accent-purple); text-decoration: none; border-bottom: 1px dashed rgba(125, 89, 237, 0.4); transition: color 0.3s, border-color 0.3s; }
+    .mtb-tilda-viewport .privacy-text a:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+
+    /* ---------- Lead popups ---------- */
+    .mtb-tilda-viewport .lead-overlay {
+        position: fixed; inset: 0; background: rgba(2, 2, 3, 0.9);
+        z-index: 2147483000; display: flex; align-items: center; justify-content: center;
+        padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+    }
+    .mtb-tilda-viewport .lead-overlay.mtb-on { opacity: 1; pointer-events: auto; }
+    .mtb-tilda-viewport .lead-window {
+        position: relative; width: 100%; max-width: 1120px; background: var(--bg-highlight);
+        border: 1px solid rgba(10, 219, 224, 0.72); border-radius: 34px; padding: 48px 50px;
+        transform: scale(0.9); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+        max-height: 92vh; overflow-y: auto;
+    }
+    .mtb-tilda-viewport #programPopup .lead-window { border-color: rgba(10, 219, 224, 0.75); background: #090811; }
+    .mtb-tilda-viewport .lead-overlay.mtb-on .lead-window { transform: scale(1); }
+    .mtb-tilda-viewport .lead-close {
+        position: absolute; top: 26px; right: 26px; width: 42px; height: 42px;
+        background: #09080e; border: 1px solid rgba(125, 89, 237, 0.65); border-radius: 21px;
+        color: var(--text-gray); cursor: pointer; display: flex; align-items: center; justify-content: center;
+        transition: all 0.2s; z-index: 2;
+    }
+    .mtb-tilda-viewport .lead-close:hover { border-color: var(--accent-cyan); color: #fff; }
+    .mtb-tilda-viewport .lead-close i { width: 20px; height: 20px; }
+    .mtb-tilda-viewport .lead-grid { display: grid; grid-template-columns: 1fr 500px; gap: 46px; align-items: center; }
+    .mtb-tilda-viewport .lead-info h3 { font-size: 42px; font-weight: 800; color: #fff; margin-bottom: 16px; letter-spacing: -1px; line-height: 1.08; }
+    .mtb-tilda-viewport #programPopup .lead-info h3 { font-size: 36px; }
+    .mtb-tilda-viewport .lead-sub { font-size: 18px; color: var(--text-gray); margin-bottom: 30px; line-height: 1.45; }
+    .mtb-tilda-viewport .lead-benefits { display: flex; flex-direction: column; gap: 20px; }
+    .mtb-tilda-viewport .lead-benefit { display: flex; align-items: flex-start; gap: 14px; }
+    .mtb-tilda-viewport .lead-benefit .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+    .mtb-tilda-viewport .lead-benefit .dot.cyan { background: var(--accent-cyan); box-shadow: 0 0 10px rgba(10,219,224,0.6); }
+    .mtb-tilda-viewport .lead-benefit .dot.purple { background: var(--accent-purple); box-shadow: 0 0 10px rgba(125,89,237,0.6); }
+    .mtb-tilda-viewport .lead-benefit strong { display: block; font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+    .mtb-tilda-viewport .lead-benefit span { display: block; font-size: 15px; color: var(--text-gray); line-height: 1.35; }
+    .mtb-tilda-viewport .lead-prep-title { font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 14px; }
+    .mtb-tilda-viewport .lead-prep ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .mtb-tilda-viewport .lead-prep li { position: relative; padding-left: 26px; font-size: 17px; color: #d7dae8; }
+    .mtb-tilda-viewport .lead-prep li::before { content: ''; position: absolute; left: 4px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-purple); }
+    .mtb-tilda-viewport .lead-form { display: flex; flex-direction: column; gap: 16px; }
+    .mtb-tilda-viewport .lead-privacy { font-size: 12.5px; color: #6b6f86; text-align: center; margin-top: 4px; line-height: 1.4; }
+    .mtb-tilda-viewport .lead-privacy a { color: var(--accent-purple); text-decoration: none; border-bottom: 1px dashed rgba(125,89,237,0.4); }
+    .mtb-tilda-viewport .lead-privacy a:hover { color: var(--accent-cyan); }
+
+    /* ---------- Thank-you / error modal ---------- */
+    .mtb-tilda-viewport .modal-overlay { position: fixed; inset: 0; background: rgba(4, 4, 6, 0.85); z-index: 2147483647; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; padding: 16px; }
+    .mtb-tilda-viewport .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .mtb-tilda-viewport .modal-window { background: linear-gradient(180deg, rgba(125, 89, 237, 0.1) 0%, rgba(4, 4, 6, 0.97) 100%); border: 1px solid var(--border-cyan); box-shadow: 0 30px 70px rgba(125, 89, 237, 0.2); border-radius: 24px; padding: 40px; max-width: 500px; width: 100%; text-align: center; transform: scale(0.8); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .mtb-tilda-viewport .modal-overlay.active .modal-window { transform: scale(1); }
+    .mtb-tilda-viewport .modal-icon { width: 64px; height: 64px; color: var(--accent-cyan); background: rgba(10, 219, 224, 0.05); border-radius: 50%; padding: 14px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 0 20px rgba(10, 219, 224, 0.2); }
+    .mtb-tilda-viewport .modal-icon i { width: 34px; height: 34px; }
+    .mtb-tilda-viewport .modal-window h3 { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .mtb-tilda-viewport .modal-window p { color: var(--text-gray); font-size: 15px; line-height: 1.5; margin-bottom: 28px; }
+    .mtb-tilda-viewport .modal-window .cyber-btn { margin: 0 auto; }
+    .mtb-tilda-viewport .modal-window.error { border-color: #ef4444; background: linear-gradient(180deg, rgba(239, 68, 68, 0.1) 0%, rgba(4, 4, 6, 0.97) 100%); box-shadow: 0 30px 70px rgba(239, 68, 68, 0.2); }
+    .mtb-tilda-viewport .modal-window.error .modal-icon { color: #ef4444; background: rgba(239, 68, 68, 0.05); box-shadow: 0 0 20px rgba(239, 68, 68, 0.2); }
+
+    /* ---------- Fade-in ---------- */
+    .mtb-tilda-viewport .fade-in-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1); }
+    .mtb-tilda-viewport .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes shimmerText { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    /* Aurora background */
+    .mtb-tilda-viewport::before {
+        content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+        background:
+            radial-gradient(ellipse 65% 50% at 12% 22%, rgba(125, 89, 237, 0.13) 0%, transparent 65%),
+            radial-gradient(ellipse 50% 65% at 85% 55%, rgba(10, 219, 224, 0.07) 0%, transparent 65%),
+            radial-gradient(ellipse 55% 40% at 55% 88%, rgba(125, 89, 237, 0.09) 0%, transparent 60%);
+        animation: auroraShift 22s ease-in-out infinite alternate;
+    }
+    @keyframes auroraShift {
+        0%   { opacity: 0.7; transform: scale(1) translate(0, 0); }
+        35%  { opacity: 1;   transform: scale(1.07) translate(-2.5%, 1.5%); }
+        70%  { opacity: 0.8; transform: scale(1.03) translate(1.5%, -2%); }
+        100% { opacity: 0.9; transform: scale(0.96) translate(-1%, 2.5%); }
+    }
+
+    /* ============ MOBILE ============ */
+    @media(max-width: 968px) {
+        .mtb-tilda-viewport .container { padding: 0 18px; }
+        .mtb-tilda-viewport h1 { font-size: 34px; letter-spacing: -0.5px; margin-bottom: 16px; }
+        .mtb-tilda-viewport .hero { padding: 40px 0 50px 0; }
+        .mtb-tilda-viewport .hero-desc { font-size: 15.5px; margin-bottom: 26px; }
+        .mtb-tilda-viewport .hero-actions { flex-direction: column; align-items: stretch; }
+        .mtb-tilda-viewport .hero-actions .cyber-btn { width: 100%; }
+        .mtb-tilda-viewport .header-svg { width: 260px; height: 51px; }
+
+        .mtb-tilda-viewport section { padding: 44px 0; }
+        .mtb-tilda-viewport .section-eyebrow { font-size: 44px; align-self: center; }
+        .mtb-tilda-viewport .section-title { font-size: 27px; letter-spacing: -0.5px; text-align: center; }
+        .mtb-tilda-viewport .section-title.left { text-align: center; }
+        .mtb-tilda-viewport .section-subtitle { font-size: 15px; margin-bottom: 30px; text-align: center; }
+        .mtb-tilda-viewport .section-subtitle.left { text-align: center; }
+
+        .mtb-tilda-viewport .feature-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 40px; }
+        .mtb-tilda-viewport .feature-card { padding: 20px 18px; border-radius: 16px; }
+        .mtb-tilda-viewport .feature-icon { width: 26px; height: 26px; margin-bottom: 12px; }
+        .mtb-tilda-viewport .feature-title { font-size: 19px; }
+        .mtb-tilda-viewport .feature-desc { font-size: 13px; }
+
+        .mtb-tilda-viewport .problem-grid { grid-template-columns: 1fr; gap: 14px; }
+        .mtb-tilda-viewport .glass-card { padding: 24px 22px; border-radius: 18px; }
+        .mtb-tilda-viewport .card-head h4 { font-size: 19px; }
+        .mtb-tilda-viewport .glass-card p { font-size: 15px; }
+
+        .mtb-tilda-viewport .highlight-banner { padding: 24px 22px; border-radius: 20px; }
+        .mtb-tilda-viewport .highlight-main { font-size: 18px; }
+        .mtb-tilda-viewport .highlight-sub { font-size: 16px; }
+
+        .mtb-tilda-viewport .cta-row { flex-direction: column; align-items: stretch; text-align: center; padding: 24px 22px; gap: 18px; }
+        .mtb-tilda-viewport .cta-row-text h3 { font-size: 20px; }
+        .mtb-tilda-viewport .cta-row .cyber-btn { width: 100%; }
+
+        .mtb-tilda-viewport .deliver-row { grid-template-columns: 1fr; gap: 12px; padding: 22px 22px; border-radius: 18px; }
+        .mtb-tilda-viewport .deliver-icon { width: 46px; height: 46px; }
+        .mtb-tilda-viewport .deliver-row h4 { font-size: 18px; }
+        .mtb-tilda-viewport .deliver-row p { font-size: 15px; }
+
+        .mtb-tilda-viewport .security-grid { grid-template-columns: 1fr; gap: 26px; }
+        .mtb-tilda-viewport .security-card { position: static; padding: 28px 24px; border-radius: 20px; }
+        .mtb-tilda-viewport .security-lead { font-size: 18px; }
+        .mtb-tilda-viewport .security-list li { font-size: 15.5px; }
+
+        .mtb-tilda-viewport .faq-grid { grid-template-columns: 1fr; gap: 14px; }
+        .mtb-tilda-viewport .faq-card { padding: 22px 20px; border-radius: 16px; }
+        .mtb-tilda-viewport .faq-q { font-size: 17px; }
+        .mtb-tilda-viewport .faq-card p { font-size: 15px; }
+
+        .mtb-tilda-viewport .cta-banner { flex-direction: column; align-items: stretch; text-align: center; padding: 30px 24px; border-radius: 20px; }
+        .mtb-tilda-viewport .cta-banner-text h3 { font-size: 22px; }
+        .mtb-tilda-viewport .cta-banner-text p { font-size: 15px; }
+        .mtb-tilda-viewport .cta-banner .cyber-btn { width: 100%; }
+
+        .mtb-tilda-viewport .tasks-grid { grid-template-columns: 1fr; gap: 14px; }
+        .mtb-tilda-viewport .task-card { border-radius: 18px; }
+        .mtb-tilda-viewport .task-card .card-head h4 { font-size: 18px; }
+
+        .mtb-tilda-viewport .steps-grid { grid-template-columns: 1fr; gap: 18px; }
+        .mtb-tilda-viewport .step-card { padding: 30px 24px; border-radius: 24px; }
+        .mtb-tilda-viewport .step-title { font-size: 22px; }
+        .mtb-tilda-viewport .step-desc { font-size: 15px; }
+        .mtb-tilda-viewport .input-row { grid-template-columns: 1fr; }
+
+        .mtb-tilda-viewport .lead-window { padding: 30px 22px; border-radius: 24px; }
+        .mtb-tilda-viewport .lead-grid { grid-template-columns: 1fr; gap: 26px; }
+        .mtb-tilda-viewport .lead-info h3, .mtb-tilda-viewport #programPopup .lead-info h3 { font-size: 26px; }
+        .mtb-tilda-viewport .lead-sub { font-size: 15px; margin-bottom: 22px; }
+        .mtb-tilda-viewport .lead-close { top: 16px; right: 16px; }
+        .mtb-tilda-viewport .input-group input { padding: 16px 18px; font-size: 15px; }
+
+        .mtb-tilda-viewport .modal-window { padding: 30px 22px; border-radius: 18px; }
+        .mtb-tilda-viewport .modal-window h3 { font-size: 21px; }
+
+        /* Отключаем тяжёлые эффекты на мобильных (iOS scroll jank) */
+        .mtb-tilda-viewport::before { display: none !important; }
+        .mtb-tilda-viewport #canvas-container { display: none !important; }
+        .mtb-tilda-viewport .fade-in-up { transform: none !important; }
+        .mtb-tilda-viewport .feature-card:hover, .mtb-tilda-viewport .glass-card:hover, .mtb-tilda-viewport .deliver-row:hover, .mtb-tilda-viewport .faq-card:hover { transform: none; }
+    }
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function waitForLucide() {
+    if (typeof lucide === 'undefined') { return setTimeout(waitForLucide, 100); }
+    lucide.createIcons();
+
+    // ===== ССЫЛКА НА РАЗВЁРНУТЫЙ GOOGLE APPS SCRIPT =====
+    var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzL0LhQTXvNa4y1DfDZDGgjTk6mmiB6u7kumcarWE1o3LTMddsQXeDvROuAuc5ysAANBQ/exec';
+    // ====================================================
+
+    // Переносим оверлеи в body, обёрнутыми в .mtb-tilda-viewport (портал):
+    // position:fixed внутри Tilda transform-блоков ломается, а обёртка сохраняет
+    // все scoped-стили и CSS-переменные для попапов/модалки.
+    (function() {
+        if (!document.body) return;
+        ['modalOverlay', 'auditPopup', 'programPopup'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            var portal = document.createElement('div');
+            portal.className = 'mtb-tilda-viewport mtb-portal';
+            if (el.parentNode) el.parentNode.removeChild(el);
+            portal.appendChild(el);
+            document.body.appendChild(portal);
+        });
+    })();
+
+    // ---------- Попапы-формы ----------
+    function openLead(kind) {
+        var el = document.getElementById(kind === 'audit' ? 'auditPopup' : 'programPopup');
+        if (el) el.classList.add('mtb-on');
+    }
+    function closeLead(el) { if (el) el.classList.remove('mtb-on'); }
+
+    // ---------- Модалка Спасибо/Ошибка ----------
+    function showModal() { var mo = document.getElementById('modalOverlay'); if (mo) mo.classList.add('active'); }
+    window.closeCyberModal = function() { var mo = document.getElementById('modalOverlay'); if (mo) mo.classList.remove('active'); };
+
+    // ---------- Универсальная отправка формы ----------
+    function submitForm(cfg) {
+        var fields = cfg.fields, btn = cfg.btn;
+        var isValid = true;
+        fields.forEach(function(f) {
+            var input = document.getElementById(f.id);
+            if (!input) return;
+            if (!input.value.trim()) {
+                isValid = false;
+                input.style.borderColor = '#ef4444';
+                input.addEventListener('input', function() { input.style.borderColor = 'rgba(125,89,237,0.45)'; }, { once: true });
+            } else {
+                input.style.borderColor = 'rgba(125,89,237,0.45)';
+            }
+        });
+        if (!isValid) return;
+
+        var origHTML = btn ? btn.innerHTML : '';
+        if (btn) { btn.textContent = 'Отправка...'; btn.style.opacity = '0.7'; btn.disabled = true; }
+
+        var dataObj = { form: cfg.type };
+        fields.forEach(function(f) {
+            var input = document.getElementById(f.id);
+            var val = input ? input.value.trim() : '';
+            dataObj[f.key] = (f.key === 'phone') ? ("'" + val) : val;
+        });
+        // Стабильный набор колонок для Google-таблицы (пустые, если форма их не собирает)
+        ['name', 'phone', 'email', 'position', 'company'].forEach(function(k) {
+            if (!(k in dataObj)) dataObj[k] = '';
+        });
+
+        var modalWindow = document.getElementById('modalWindow');
+        var modalIcon   = document.getElementById('modalIcon');
+        var modalTitle  = document.getElementById('modalTitle');
+        var modalDesc   = document.getElementById('modalDesc');
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(dataObj)
+        })
+        .then(function() {
+            if (modalWindow) modalWindow.classList.remove('error');
+            if (modalIcon) { modalIcon.innerHTML = '<i data-lucide="party-popper"></i>'; }
+            if (modalTitle) modalTitle.innerText = 'Спасибо за заявку!';
+            if (modalDesc)  modalDesc.innerText  = 'Наш эксперт уже получил ваши данные. В ближайшее время мы свяжемся с вами: всё подробно расскажем, покажем примеры готовых ИИ-решений и обсудим программу под ваши задачи.';
+            closeLead(document.getElementById('auditPopup'));
+            closeLead(document.getElementById('programPopup'));
+            showModal();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            fields.forEach(function(f) { var input = document.getElementById(f.id); if (input) input.value = ''; });
+        })
+        .catch(function() {
+            if (modalWindow) modalWindow.classList.add('error');
+            if (modalIcon) { modalIcon.innerHTML = '<i data-lucide="wifi-off"></i>'; }
+            if (modalTitle) modalTitle.innerText = 'Ошибка сети';
+            if (modalDesc)  modalDesc.innerText  = 'Не удалось подключиться к серверу. Проверьте интернет-соединение и попробуйте снова.';
+            showModal();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        })
+        .finally(function() {
+            if (btn) { btn.innerHTML = origHTML; btn.style.opacity = '1'; btn.disabled = false; if (typeof lucide !== 'undefined') lucide.createIcons(); }
+        });
+    }
+
+    // ---------- Привязка обработчиков ----------
+    setTimeout(function() {
+        // Кнопки, открывающие попапы
+        document.querySelectorAll('[data-open]').forEach(function(btn) {
+            btn.addEventListener('click', function(e) { e.stopPropagation(); openLead(btn.getAttribute('data-open')); });
+        });
+        // Закрытие попапов
+        ['auditPopup', 'programPopup'].forEach(function(id) {
+            var ov = document.getElementById(id);
+            if (!ov) return;
+            ov.addEventListener('click', function(e) { if (e.target === ov) closeLead(ov); });
+            ov.querySelectorAll('[data-close]').forEach(function(c) {
+                c.addEventListener('click', function(e) { e.stopPropagation(); closeLead(ov); });
+            });
+        });
+        // Esc — закрыть любой оверлей
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLead(document.getElementById('auditPopup'));
+                closeLead(document.getElementById('programPopup'));
+                window.closeCyberModal();
+            }
+        });
+
+        // Инлайн-форма «Собрать программу»
+        var piBtn = document.getElementById('programInlineBtn');
+        if (piBtn) piBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            submitForm({ type: 'program', btn: piBtn, fields: [
+                { id: 'pi_name', key: 'name' }, { id: 'pi_phone', key: 'phone' },
+                { id: 'pi_company', key: 'company' }, { id: 'pi_email', key: 'email' }
+            ]});
+        });
+        // Попап-форма аудита
+        var auBtn = document.getElementById('auditBtn');
+        if (auBtn) auBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            submitForm({ type: 'audit', btn: auBtn, fields: [
+                { id: 'au_name', key: 'name' }, { id: 'au_phone', key: 'phone' }, { id: 'au_email', key: 'email' }
+            ]});
+        });
+        // Попап-форма программы
+        var prBtn = document.getElementById('programBtn');
+        if (prBtn) prBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            submitForm({ type: 'program', btn: prBtn, fields: [
+                { id: 'pr_name', key: 'name' }, { id: 'pr_phone', key: 'phone' }, { id: 'pr_email', key: 'email' }
+            ]});
+        });
+        // Кнопка закрытия модалки
+        var cb = document.getElementById('modalCloseBtn');
+        if (cb) cb.addEventListener('click', function(e) { e.stopPropagation(); window.closeCyberModal(); });
+    }, 300);
+
+    // ---------- Fade-in анимации ----------
+    function checkFadeIns() {
+        var trigger = window.innerHeight * 0.85;
+        document.querySelectorAll('.mtb-tilda-viewport .fade-in-up:not(.visible)').forEach(function(el) {
+            if (el.getBoundingClientRect().top < trigger) el.classList.add('visible');
+        });
+    }
+    try {
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.mtb-tilda-viewport .fade-in-up').forEach(function(el) { observer.observe(el); });
+    } catch(e) {}
+    var _raf = false;
+    window.addEventListener('scroll', function() {
+        if (!_raf) { _raf = true; requestAnimationFrame(function() { _raf = false; checkFadeIns(); }); }
+    }, { passive: true });
+    setTimeout(checkFadeIns, 400);
+
+    // ---------- Кнопка «наверх» (только ПК) ----------
+    (function() {
+        var btn = document.getElementById('scrollTopBtn');
+        if (!btn) return;
+        document.body.appendChild(btn);
+        var s = document.createElement('style');
+        s.textContent =
+            '#scrollTopBtn{position:fixed;bottom:36px;right:36px;width:50px;height:50px;' +
+            'background:rgba(125,89,237,0.12);border:1px solid rgba(125,89,237,0.35);border-radius:50%;' +
+            'cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;' +
+            'z-index:99998;opacity:0;pointer-events:none;' +
+            'transition:opacity 0.3s ease,transform 0.3s ease,background 0.2s ease;transform:translateY(12px);padding:0}' +
+            '#scrollTopBtn.stb-on{opacity:1;pointer-events:auto;transform:translateY(0)}' +
+            '#scrollTopBtn:hover{background:rgba(125,89,237,0.3);border-color:rgba(125,89,237,0.7);box-shadow:0 0 20px rgba(125,89,237,0.3)}' +
+            '#scrollTopBtn svg{width:22px;height:22px}' +
+            '@media(max-width:968px){#scrollTopBtn{display:none!important}}';
+        document.head.appendChild(s);
+        window.addEventListener('scroll', function() {
+            btn.classList[window.scrollY > 350 ? 'add' : 'remove']('stb-on');
+        }, { passive: true });
+        btn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    })();
+
+    // Иконки, перенесённые в body (попапы, кнопка «наверх»), нужно дорисовать
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    // ---------- three.js фон: сфера из точек ----------
+    var isMobile = window.innerWidth < 968 || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (!isMobile) try {
+        var container = document.getElementById('canvas-container');
+        var W = window.innerWidth, H = window.innerHeight;
+        var scene = new THREE.Scene();
+        var camera = new THREE.PerspectiveCamera(55, W / H, 0.1, 1000);
+        camera.position.z = 5.5;
+
+        var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(W, H);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        var sphere = new THREE.Points(
+            new THREE.SphereGeometry(2.2, 56, 56),
+            new THREE.PointsMaterial({ color: 0x9B7BFF, size: 0.042, transparent: true, opacity: 0.28, sizeAttenuation: true })
+        );
+        scene.add(sphere);
+
+        var sphere2 = new THREE.Points(
+            new THREE.SphereGeometry(2.55, 24, 24),
+            new THREE.PointsMaterial({ color: 0x0adbe0, size: 0.03, transparent: true, opacity: 0.08, sizeAttenuation: true })
+        );
+        scene.add(sphere2);
+
+        var ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.85, 0.006, 2, 220), new THREE.MeshBasicMaterial({ color: 0x7d59ed, transparent: true, opacity: 0.16 }));
+        ring1.rotation.x = Math.PI / 2.8; scene.add(ring1);
+        var ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.004, 2, 220), new THREE.MeshBasicMaterial({ color: 0x0adbe0, transparent: true, opacity: 0.07 }));
+        ring2.rotation.x = Math.PI / 4; ring2.rotation.y = Math.PI / 5; scene.add(ring2);
+        var ring3 = new THREE.Mesh(new THREE.TorusGeometry(3.7, 0.0025, 2, 220), new THREE.MeshBasicMaterial({ color: 0x7d59ed, transparent: true, opacity: 0.03 }));
+        ring3.rotation.x = Math.PI / 1.7; ring3.rotation.z = Math.PI / 3.5; scene.add(ring3);
+
+        var N = 1400, pos = new Float32Array(N * 3);
+        for (var i = 0; i < N; i++) {
+            var r = 4.5 + Math.random() * 11;
+            var theta = Math.random() * Math.PI * 2;
+            var phi = Math.acos(2 * Math.random() - 1);
+            pos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+            pos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+            pos[i*3+2] = r * Math.cos(phi);
+        }
+        var fieldGeo = new THREE.BufferGeometry();
+        fieldGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        var field = new THREE.Points(fieldGeo, new THREE.PointsMaterial({ color: 0x6644CC, size: 0.02, transparent: true, opacity: 0.11, sizeAttenuation: true }));
+        scene.add(field);
+
+        var targetMX = 0, targetMY = 0, smMX = 0, smMY = 0, time = 0, sphBaseY = 0, sph2BaseY = 0;
+        document.addEventListener('mousemove', function(e) {
+            targetMX = (e.clientX / W - 0.5) * 0.7;
+            targetMY = (e.clientY / H - 0.5) * 0.5;
+        });
+
+        function anim() {
+            requestAnimationFrame(anim);
+            time += 0.011;
+            smMX += (targetMX - smMX) * 0.035;
+            smMY += (targetMY - smMY) * 0.035;
+            sphBaseY += 0.000062;
+            sphere.rotation.y = sphBaseY + smMX * 0.18;
+            sphere.rotation.x = smMY * 0.45;
+            sph2BaseY -= 0.000038;
+            sphere2.rotation.y = sph2BaseY - smMX * 0.08;
+            sphere2.rotation.x = smMY * 0.25;
+            var breathe = 1 + Math.sin(time * 0.45) * 0.018;
+            sphere.scale.setScalar(breathe);
+            sphere2.scale.setScalar(1 / breathe);
+            ring1.rotation.z = time * 0.045;
+            ring2.rotation.z = -time * 0.028;
+            ring3.rotation.z = time * 0.016;
+            ring1.material.opacity = 0.09 + Math.sin(time * 0.6) * 0.06;
+            field.rotation.y = time * 0.035;
+            field.rotation.x = time * 0.014;
+            camera.position.x += (smMX * 0.45 - camera.position.x) * 0.025;
+            camera.position.y += (-smMY * 0.35 - camera.position.y) * 0.025;
+            camera.lookAt(scene.position);
+            renderer.render(scene, camera);
+        }
+        anim();
+
+        window.addEventListener('resize', function() {
+            W = window.innerWidth; H = window.innerHeight;
+            camera.aspect = W / H; camera.updateProjectionMatrix(); renderer.setSize(W, H);
+        });
+    } catch(e) { console.log("WebGL not available"); }
+
+})();
+</script>
