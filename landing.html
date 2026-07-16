@@ -248,6 +248,7 @@
                                 <div class="input-group"><input id="pi_company" type="text" placeholder="Название компании"></div>
                             </div>
                             <div class="input-group"><input id="pi_email" type="email" placeholder="Электронная почта"></div>
+                            <label class="consent-row"><input type="checkbox" id="pi_consent" class="consent-box"><span>Я даю <a href="https://disk.yandex.ru/i/rt7b6JZeUAeeNA" target="_blank" rel="noopener noreferrer">согласие на получение рекламной рассылки</a></span></label>
                             <button type="button" class="cyber-btn full" id="programInlineBtn">Подобрать программу <i data-lucide="arrow-right" style="width:20px;height:20px;"></i></button>
                         </div>
                     </div>
@@ -282,6 +283,7 @@
                     <div class="input-group"><input id="au_name" type="text" placeholder="Ваше имя"></div>
                     <div class="input-group"><input id="au_phone" type="tel" placeholder="Номер телефона"></div>
                     <div class="input-group"><input id="au_email" type="email" placeholder="Электронная почта"></div>
+                    <label class="consent-row"><input type="checkbox" id="au_consent" class="consent-box"><span>Я даю <a href="https://disk.yandex.ru/i/rt7b6JZeUAeeNA" target="_blank" rel="noopener noreferrer">согласие на получение рекламной рассылки</a></span></label>
                     <button type="button" class="cyber-btn cyan-btn full" id="auditBtn">Оставить заявку</button>
                     <div class="lead-privacy">Отправляя заявку, вы соглашаетесь на <a href="https://disk.yandex.ru/i/z0XKE2oJPF2jdA" target="_blank" rel="noopener noreferrer">обработку персональных данных</a></div>
                 </div>
@@ -313,6 +315,7 @@
                     <div class="input-group"><input id="pr_name" type="text" placeholder="Ваше имя"></div>
                     <div class="input-group"><input id="pr_phone" type="tel" placeholder="Номер телефона"></div>
                     <div class="input-group"><input id="pr_email" type="email" placeholder="Электронная почта"></div>
+                    <label class="consent-row"><input type="checkbox" id="pr_consent" class="consent-box"><span>Я даю <a href="https://disk.yandex.ru/i/rt7b6JZeUAeeNA" target="_blank" rel="noopener noreferrer">согласие на получение рекламной рассылки</a></span></label>
                     <button type="button" class="cyber-btn ghost-white full" id="programBtn">Получить программу под команду <i data-lucide="arrow-right" style="width:20px;height:20px;"></i></button>
                     <div class="lead-privacy">Отправляя заявку, вы соглашаетесь на <a href="https://disk.yandex.ru/i/z0XKE2oJPF2jdA" target="_blank" rel="noopener noreferrer">обработку персональных данных</a></div>
                 </div>
@@ -326,7 +329,10 @@
             <div class="modal-icon" id="modalIcon"><i data-lucide="party-popper"></i></div>
             <h3 id="modalTitle">Спасибо за заявку!</h3>
             <p id="modalDesc">Наш эксперт уже получил ваши данные. В ближайшее время мы свяжемся с вами: всё подробно расскажем, покажем примеры готовых ИИ-решений и обсудим программу под ваши задачи.</p>
-            <button class="cyber-btn" id="modalCloseBtn" style="padding: 12px 34px;" onclick="window.closeCyberModal()">Отлично, жду</button>
+            <div class="modal-actions">
+                <a id="modalDownloadBtn" class="cyber-btn cyan-btn" href="https://disk.yandex.ru/d/dU9AgPk5GaY3Yw" target="_blank" rel="noopener noreferrer" style="padding: 12px 30px; display: none;"><i data-lucide="download" style="width:18px;height:18px;"></i>Скачать инструкцию</a>
+                <button class="cyber-btn ghost" id="modalCloseBtn" style="padding: 12px 30px;" onclick="window.closeCyberModal()">Отлично, жду</button>
+            </div>
         </div>
     </div>
 </div>
@@ -590,6 +596,15 @@
     /* ---------- Inputs ---------- */
     /* Honeypot: поле-ловушка для ботов — уводим за экран, недоступно людям */
     .mtb-tilda-viewport .mtb-hp-wrap { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+
+    /* Чекбокс согласия на рекламную рассылку */
+    .mtb-tilda-viewport .consent-row { display: flex; align-items: flex-start; gap: 10px; margin: 2px 0; font-size: 13px; color: var(--text-gray); line-height: 1.4; text-align: left; cursor: pointer; }
+    .mtb-tilda-viewport .consent-box { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; accent-color: var(--accent-cyan); cursor: pointer; }
+    .mtb-tilda-viewport .consent-row a { color: var(--accent-purple); text-decoration: none; border-bottom: 1px dashed rgba(125, 89, 237, 0.4); }
+    .mtb-tilda-viewport .consent-row a:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+
+    /* Кнопки в окне «Спасибо» */
+    .mtb-tilda-viewport .modal-actions { display: flex; flex-direction: column; gap: 10px; align-items: center; }
 
     .mtb-tilda-viewport .input-group input {
         width: 100%; padding: 20px 22px; border: 1.5px solid rgba(125, 89, 237, 0.45);
@@ -868,6 +883,9 @@
             var val = input ? input.value.trim() : '';
             dataObj[f.key] = (f.key === 'phone') ? ("'" + val) : val;
         });
+        // Согласие на рекламную рассылку (опционально) — пишем Да/Нет
+        var consentEl = cfg.consent ? document.getElementById(cfg.consent) : null;
+        dataObj.marketing_consent = (consentEl && consentEl.checked) ? 'Да' : 'Нет';
         // Стабильный набор колонок для Google-таблицы (пустые, если форма их не собирает)
         ['name', 'phone', 'email', 'position', 'company'].forEach(function(k) {
             if (!(k in dataObj)) dataObj[k] = '';
@@ -888,18 +906,23 @@
             if (modalWindow) modalWindow.classList.remove('error');
             if (modalIcon) { modalIcon.innerHTML = '<i data-lucide="party-popper"></i>'; }
             if (modalTitle) modalTitle.innerText = 'Спасибо за заявку!';
-            if (modalDesc)  modalDesc.innerText  = 'Наш эксперт уже получил ваши данные. В ближайшее время мы свяжемся с вами: всё подробно расскажем, покажем примеры готовых ИИ-решений и обсудим программу под ваши задачи.';
+            if (modalDesc)  modalDesc.innerText  = 'Ваши данные получены — эксперт свяжется с вами в ближайшее время. А пока скачайте инструкцию по безопасному использованию ИИ:';
+            var dl = document.getElementById('modalDownloadBtn');
+            if (dl) dl.style.display = 'inline-flex';
             closeLead(document.getElementById('auditPopup'));
             closeLead(document.getElementById('programPopup'));
             showModal();
             if (typeof lucide !== 'undefined') lucide.createIcons();
             fields.forEach(function(f) { var input = document.getElementById(f.id); if (input) input.value = ''; });
+            if (consentEl) consentEl.checked = false;
         })
         .catch(function() {
             if (modalWindow) modalWindow.classList.add('error');
             if (modalIcon) { modalIcon.innerHTML = '<i data-lucide="wifi-off"></i>'; }
             if (modalTitle) modalTitle.innerText = 'Ошибка сети';
             if (modalDesc)  modalDesc.innerText  = 'Не удалось подключиться к серверу. Проверьте интернет-соединение и попробуйте снова.';
+            var dlErr = document.getElementById('modalDownloadBtn');
+            if (dlErr) dlErr.style.display = 'none';
             showModal();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         })
@@ -912,6 +935,11 @@
     setTimeout(function() {
         // Маска телефона на все поля
         ['pi_phone', 'au_phone', 'pr_phone'].forEach(function(id) { applyPhoneMask(document.getElementById(id)); });
+
+        // Клик по ссылке в согласии открывает документ, но не переключает чекбокс
+        document.querySelectorAll('.consent-row a').forEach(function(a) {
+            a.addEventListener('click', function(e) { e.stopPropagation(); });
+        });
 
         // Кнопки, открывающие попапы
         document.querySelectorAll('[data-open]').forEach(function(btn) {
@@ -939,7 +967,7 @@
         var piBtn = document.getElementById('programInlineBtn');
         if (piBtn) piBtn.addEventListener('click', function(e) {
             e.stopPropagation();
-            submitForm({ type: 'program', btn: piBtn, hp: 'pi_hp', fields: [
+            submitForm({ type: 'program', btn: piBtn, hp: 'pi_hp', consent: 'pi_consent', fields: [
                 { id: 'pi_name', key: 'name' }, { id: 'pi_phone', key: 'phone' },
                 { id: 'pi_company', key: 'company' }, { id: 'pi_email', key: 'email' }
             ]});
@@ -948,7 +976,7 @@
         var auBtn = document.getElementById('auditBtn');
         if (auBtn) auBtn.addEventListener('click', function(e) {
             e.stopPropagation();
-            submitForm({ type: 'audit', btn: auBtn, hp: 'au_hp', fields: [
+            submitForm({ type: 'audit', btn: auBtn, hp: 'au_hp', consent: 'au_consent', fields: [
                 { id: 'au_name', key: 'name' }, { id: 'au_phone', key: 'phone' }, { id: 'au_email', key: 'email' }
             ]});
         });
@@ -956,7 +984,7 @@
         var prBtn = document.getElementById('programBtn');
         if (prBtn) prBtn.addEventListener('click', function(e) {
             e.stopPropagation();
-            submitForm({ type: 'program', btn: prBtn, hp: 'pr_hp', fields: [
+            submitForm({ type: 'program', btn: prBtn, hp: 'pr_hp', consent: 'pr_consent', fields: [
                 { id: 'pr_name', key: 'name' }, { id: 'pr_phone', key: 'phone' }, { id: 'pr_email', key: 'email' }
             ]});
         });
