@@ -141,7 +141,7 @@
                         <div class="security-card-icon"><i data-lucide="file-lock-2"></i></div>
                         <h3>Краткая инструкция по безопасности ИИ</h3>
                         <p>Скачайте инструкцию безопасного использования ИИ: какие данные нельзя загружать, какие правила ввести в команде.</p>
-                        <button type="button" class="cyber-btn ghost" data-open="audit">
+                        <button type="button" class="cyber-btn ghost" data-open="instruction">
                             <i data-lucide="download" style="width:18px;height:18px;"></i>Скачать инструкцию
                         </button>
                     </div>
@@ -317,6 +317,34 @@
                     <div class="input-group"><input id="pr_email" type="email" placeholder="Электронная почта"></div>
                     <label class="consent-row"><input type="checkbox" id="pr_consent" class="consent-box"><span>Я даю <a href="https://disk.yandex.ru/i/rt7b6JZeUAeeNA" target="_blank" rel="noopener noreferrer">согласие на получение рекламной рассылки</a></span></label>
                     <button type="button" class="cyber-btn ghost-white full" id="programBtn">Получить программу под команду <i data-lucide="arrow-right" style="width:20px;height:20px;"></i></button>
+                    <div class="lead-privacy">Отправляя заявку, вы соглашаетесь на <a href="https://disk.yandex.ru/i/z0XKE2oJPF2jdA" target="_blank" rel="noopener noreferrer">обработку персональных данных</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ПОПАП: Инструкция по безопасности ИИ (лид-магнит) ===== -->
+    <div id="instructionPopup" class="lead-overlay">
+        <div class="lead-window" data-stop>
+            <button class="lead-close" data-close aria-label="Закрыть"><i data-lucide="x"></i></button>
+            <div class="lead-grid">
+                <div class="lead-info">
+                    <h3>Инструкция по безопасному использованию ИИ</h3>
+                    <p class="lead-sub">Оставьте контакты — и мы сразу откроем доступ к инструкции. Внутри:</p>
+                    <div class="lead-benefits">
+                        <div class="lead-benefit"><span class="dot cyan"></span><div><strong>Какие данные нельзя загружать в ИИ</strong><span>персональные, коммерческая тайна, интеллектуальная собственность</span></div></div>
+                        <div class="lead-benefit"><span class="dot purple"></span><div><strong>Правила работы с ИИ для команды</strong><span>что можно, что нельзя и кто за это отвечает</span></div></div>
+                        <div class="lead-benefit"><span class="dot cyan"></span><div><strong>Как проверять ответы ИИ</strong><span>чтобы не принять ошибочный результат за верный</span></div></div>
+                        <div class="lead-benefit"><span class="dot purple"></span><div><strong>Чек-лист внедрения правил</strong><span>что ввести в компании в первую очередь</span></div></div>
+                    </div>
+                </div>
+                <div class="lead-form" id="instructionForm">
+                    <div class="mtb-hp-wrap" aria-hidden="true"><input id="in_hp" type="text" name="website" tabindex="-1" autocomplete="off" placeholder="Не заполняйте это поле"></div>
+                    <div class="input-group"><input id="in_name" type="text" placeholder="Ваше имя"></div>
+                    <div class="input-group"><input id="in_phone" type="tel" placeholder="Номер телефона"></div>
+                    <div class="input-group"><input id="in_email" type="email" placeholder="Электронная почта"></div>
+                    <label class="consent-row"><input type="checkbox" id="in_consent" class="consent-box"><span>Я даю <a href="https://disk.yandex.ru/i/rt7b6JZeUAeeNA" target="_blank" rel="noopener noreferrer">согласие на получение рекламной рассылки</a></span></label>
+                    <button type="button" class="cyber-btn cyan-btn full" id="instructionBtn"><i data-lucide="download" style="width:18px;height:18px;"></i>Получить инструкцию</button>
                     <div class="lead-privacy">Отправляя заявку, вы соглашаетесь на <a href="https://disk.yandex.ru/i/z0XKE2oJPF2jdA" target="_blank" rel="noopener noreferrer">обработку персональных данных</a></div>
                 </div>
             </div>
@@ -602,6 +630,8 @@
     .mtb-tilda-viewport .consent-box { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; accent-color: var(--accent-cyan); cursor: pointer; }
     .mtb-tilda-viewport .consent-row a { color: var(--accent-purple); text-decoration: none; border-bottom: 1px dashed rgba(125, 89, 237, 0.4); }
     .mtb-tilda-viewport .consent-row a:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+    .mtb-tilda-viewport .consent-row.consent-error { color: #ef4444; }
+    .mtb-tilda-viewport .consent-row.consent-error .consent-box { accent-color: #ef4444; outline: 2px solid rgba(239, 68, 68, 0.6); outline-offset: 1px; }
 
     /* Кнопки в окне «Спасибо» */
     .mtb-tilda-viewport .modal-actions { display: flex; flex-direction: column; gap: 10px; align-items: center; }
@@ -801,7 +831,7 @@
     // все scoped-стили и CSS-переменные для попапов/модалки.
     (function() {
         if (!document.body) return;
-        ['modalOverlay', 'auditPopup', 'programPopup'].forEach(function(id) {
+        ['modalOverlay', 'auditPopup', 'programPopup', 'instructionPopup'].forEach(function(id) {
             var el = document.getElementById(id);
             if (!el) return;
             var portal = document.createElement('div');
@@ -814,7 +844,7 @@
 
     // ---------- Попапы-формы ----------
     function openLead(kind) {
-        var el = document.getElementById(kind === 'audit' ? 'auditPopup' : 'programPopup');
+        var el = document.getElementById(kind + 'Popup');
         if (el) el.classList.add('mtb-on');
     }
     function closeLead(el) { if (el) el.classList.remove('mtb-on'); }
@@ -872,6 +902,16 @@
                 input.style.borderColor = 'rgba(125,89,237,0.45)';
             }
         });
+        // Обязательное согласие (если требуется для этой формы)
+        var consentReqEl = cfg.consent ? document.getElementById(cfg.consent) : null;
+        if (cfg.consentRequired && consentReqEl && !consentReqEl.checked) {
+            isValid = false;
+            var row = consentReqEl.closest('.consent-row');
+            if (row) {
+                row.classList.add('consent-error');
+                consentReqEl.addEventListener('change', function() { row.classList.remove('consent-error'); }, { once: true });
+            }
+        }
         if (!isValid) return;
 
         var origHTML = btn ? btn.innerHTML : '';
@@ -911,6 +951,7 @@
             if (dl) dl.style.display = 'inline-flex';
             closeLead(document.getElementById('auditPopup'));
             closeLead(document.getElementById('programPopup'));
+            closeLead(document.getElementById('instructionPopup'));
             showModal();
             if (typeof lucide !== 'undefined') lucide.createIcons();
             fields.forEach(function(f) { var input = document.getElementById(f.id); if (input) input.value = ''; });
@@ -934,7 +975,7 @@
     // ---------- Привязка обработчиков ----------
     setTimeout(function() {
         // Маска телефона на все поля
-        ['pi_phone', 'au_phone', 'pr_phone'].forEach(function(id) { applyPhoneMask(document.getElementById(id)); });
+        ['pi_phone', 'au_phone', 'pr_phone', 'in_phone'].forEach(function(id) { applyPhoneMask(document.getElementById(id)); });
 
         // Клик по ссылке в согласии открывает документ, но не переключает чекбокс
         document.querySelectorAll('.consent-row a').forEach(function(a) {
@@ -946,7 +987,7 @@
             btn.addEventListener('click', function(e) { e.stopPropagation(); openLead(btn.getAttribute('data-open')); });
         });
         // Закрытие попапов
-        ['auditPopup', 'programPopup'].forEach(function(id) {
+        ['auditPopup', 'programPopup', 'instructionPopup'].forEach(function(id) {
             var ov = document.getElementById(id);
             if (!ov) return;
             ov.addEventListener('click', function(e) { if (e.target === ov) closeLead(ov); });
@@ -959,6 +1000,7 @@
             if (e.key === 'Escape') {
                 closeLead(document.getElementById('auditPopup'));
                 closeLead(document.getElementById('programPopup'));
+                closeLead(document.getElementById('instructionPopup'));
                 window.closeCyberModal();
             }
         });
@@ -986,6 +1028,14 @@
             e.stopPropagation();
             submitForm({ type: 'program', btn: prBtn, hp: 'pr_hp', consent: 'pr_consent', fields: [
                 { id: 'pr_name', key: 'name' }, { id: 'pr_phone', key: 'phone' }, { id: 'pr_email', key: 'email' }
+            ]});
+        });
+        // Попап-форма инструкции (лид-магнит) — согласие обязательно
+        var inBtn = document.getElementById('instructionBtn');
+        if (inBtn) inBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            submitForm({ type: 'instruction', btn: inBtn, hp: 'in_hp', consent: 'in_consent', consentRequired: true, fields: [
+                { id: 'in_name', key: 'name' }, { id: 'in_phone', key: 'phone' }, { id: 'in_email', key: 'email' }
             ]});
         });
         // Кнопка закрытия модалки
