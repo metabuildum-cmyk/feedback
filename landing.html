@@ -943,6 +943,8 @@
             body: JSON.stringify(dataObj)
         })
         .then(function() {
+            // Цель ВК Рекламы (счётчик top.mail.ru): заполнение заявки (лид)
+            try { if (window._tmr) window._tmr.push({ type: 'reachGoal', id: 3684670, goal: 'lead' }); } catch (e) {}
             if (modalWindow) modalWindow.classList.remove('error');
             if (modalIcon) { modalIcon.innerHTML = '<i data-lucide="party-popper"></i>'; }
             if (modalTitle) modalTitle.innerText = 'Спасибо за заявку!';
